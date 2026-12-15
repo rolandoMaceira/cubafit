@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Unidades</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#E7EDE8;color:#1D2A22}
+a{color:#2F7D4F;text-decoration:none}a:hover{color:#24613D}
+button{font-family:inherit;border:none;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #E7EDE8; font-family: 'DM Sans', system-ui, sans-serif; color: #1D2A22; display: flex; flex-direction: column">
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 28px 24px 12px 24px; flex-shrink: 0">
+<a href="Perfil.dc.html" aria-label="Volver al perfil" style="width: 48px; height: 48px; border-radius: 50%; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+</a>
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 19px">Unidades</div>
+<div style="width: 48px; height: 48px"></div>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; padding: 10px 24px 24px 24px">
+
+<div style="border-radius: 22px; box-shadow: inset 5px 5px 10px #C3CDC5, inset -5px -5px 10px #FFFFFF; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 12px; font-weight: 600; color: #56645B; letter-spacing: 0.4px">ASÍ SE VERÁ</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 15px; font-weight: 600">Manzana · {{exFood}}</span><span style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 18px; color: {{accent}}">{{exEnergy}}</span></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; color: #3F4C44">
+<span style="padding: 5px 10px; border-radius: 10px; background: #E7EDE8; box-shadow: 2px 2px 4px #C3CDC5, -2px -2px 4px #FFFFFF">Peso {{exWeight}}</span>
+<span style="padding: 5px 10px; border-radius: 10px; background: #E7EDE8; box-shadow: 2px 2px 4px #C3CDC5, -2px -2px 4px #FFFFFF">Altura {{exHeight}}</span>
+<span style="padding: 5px 10px; border-radius: 10px; background: #E7EDE8; box-shadow: 2px 2px 4px #C3CDC5, -2px -2px 4px #FFFFFF">Agua {{exLiquid}}</span>
+</div>
+</div>
+
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<div style="font-size: 15px; font-weight: 600">{{r.label}}</div>
+<div style="font-size: 12px; color: #56645B">{{r.hint}}</div>
+</div>
+<div role="radiogroup" aria-label="{{r.label}}" style="border-radius: 18px; padding: 5px; box-shadow: inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{r.opts}}" as="o" hint-placeholder-count="2">
+<button role="radio" aria-checked="{{o.checked}}" onClick="{{o.pick}}" style="height: 44px; border-radius: 14px; background: #E7EDE8; box-shadow: {{o.shadow}}; font-size: 14px; font-weight: 600; color: {{o.color}}">{{o.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+
+<div style="font-size: 12px; color: #56645B; line-height: 1.45">Tus registros se guardan igual; solo cambia cómo se muestran.</div>
+</div>
+
+<div style="display: flex; gap: 12px; flex-shrink: 0; padding: 14px 24px 22px 24px; background: #E7EDE8; box-shadow: 0 -6px 14px rgba(195,205,197,0.55)">
+<button onClick="{{reset}}" style="flex-grow: 1; height: 56px; border-radius: 18px; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; font-size: 15px; font-weight: 600; color: #1D2A22">Métrico</button>
+<a href="Perfil.dc.html" style="flex-grow: 2; height: 56px; border-radius: 18px; background: {{accent}}; box-shadow: 5px 5px 12px #B7C2BA, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #FFFFFF">Guardar</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2F7D4F","options":["#2F7D4F","#1F7A72","#4C7A34","#3E6FB0"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { u: { food: 0, weight: 0, height: 0, liquid: 0, energy: 0 } }; }
+renderVals() {
+var self = this, u = this.state.u;
+var accent = this.props.accent ?? '#2F7D4F';
+var defs = [
+{ key: 'food', label: 'Comida', hint: 'Porciones y alimentos', opts: ['Gramos (g)', 'Onzas (oz)'] },
+{ key: 'energy', label: 'Energía', hint: 'Calorías', opts: ['kcal', 'kJ'] },
+{ key: 'weight', label: 'Peso corporal', hint: 'Registro de peso', opts: ['Kilogramos (kg)', 'Libras (lb)'] },
+{ key: 'height', label: 'Altura', hint: 'Perfil', opts: ['Centímetros', 'Pies y pulgadas'] },
+{ key: 'liquid', label: 'Líquidos', hint: 'Agua y bebidas', opts: ['Mililitros (ml)', 'Onzas líq. (fl oz)'] }
+];
+var inches = Math.round(175 / 2.54);
+return {
+accent: accent,
+exFood: u.food ? '6.4 oz' : '182 g',
+exEnergy: u.energy ? '397 kJ' : '95 kcal',
+exWeight: u.weight ? (78.4 * 2.20462).toFixed(1) + ' lb' : '78.4 kg',
+exHeight: u.height ? Math.floor(inches / 12) + ' ft ' + (inches % 12) + ' in' : '175 cm',
+exLiquid: u.liquid ? '8.5 fl oz' : '250 ml',
+rows: defs.map(function (d) {
+return { label: d.label, hint: d.hint,
+opts: d.opts.map(function (label, i) {
+var on = u[d.key] === i;
+return { label: label, checked: on ? 'true' : 'false',
+shadow: on ? '3px 3px 6px #C3CDC5, -3px -3px 6px #FFFFFF' : 'none',
+color: on ? accent : '#56645B',
+pick: function () { var n = Object.assign({}, u); n[d.key] = i; self.setState({ u: n }); } };
+}) };
+}),
+reset: function () { self.setState({ u: { food: 0, weight: 0, height: 0, liquid: 0, energy: 0 } }); }
+};
+}
+}
+</script>
+</body>
+</html>

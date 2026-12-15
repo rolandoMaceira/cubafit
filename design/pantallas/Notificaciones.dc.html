@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Notificaciones</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#E7EDE8;color:#1D2A22}
+a{color:#2F7D4F;text-decoration:none}a:hover{color:#24613D}
+button{font-family:inherit;border:none;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #E7EDE8; font-family: 'DM Sans', system-ui, sans-serif; color: #1D2A22; display: flex; flex-direction: column">
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 28px 24px 12px 24px; flex-shrink: 0">
+<a href="Main.dc.html" aria-label="Volver al inicio" style="width: 48px; height: 48px; border-radius: 50%; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+</a>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 1px">
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 19px">Notificaciones</div>
+<div style="font-size: 12px; color: #56645B">{{unreadTxt}}</div>
+</div>
+<button aria-label="Marcar todo como leído" onClick="{{readAll}}" style="width: 48px; height: 48px; border-radius: 50%; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; color: {{accent}}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12.5 6.5 17 15 8.5M11 16l1 1 10-10"></path></svg>
+</button>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 10px 24px 24px 24px">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+<div style="font-size: 13px; font-weight: 600; color: #56645B; padding-top: 6px">{{g.title}}</div>
+<sc-for list="{{g.items}}" as="n" hint-placeholder-count="3">
+<a href="{{n.href}}" onClick="{{n.read}}" style="border-radius: 20px; background: #E7EDE8; box-shadow: {{n.shadow}}; padding: 14px; display: flex; align-items: flex-start; gap: 12px; color: #1D2A22">
+<span style="width: 42px; height: 42px; border-radius: 14px; background: #E7EDE8; box-shadow: inset 3px 3px 6px #C3CDC5, inset -3px -3px 6px #FFFFFF; display: flex; align-items: center; justify-content: center; color: {{n.color}}; flex-shrink: 0">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{n.icon}}"></path></svg>
+</span>
+<span style="flex-grow: 1; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600">{{n.title}}</span>
+<span style="font-size: 13px; color: #56645B; line-height: 1.4">{{n.body}}</span>
+<span style="font-size: 12px; color: #56645B">{{n.time}}</span>
+</span>
+<span style="width: 10px; height: 10px; border-radius: 50%; background: {{n.dot}}; margin-top: 4px; flex-shrink: 0"></span>
+</a>
+</sc-for>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2F7D4F","options":["#2F7D4F","#1F7A72","#4C7A34","#3E6FB0"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { read: [] }; }
+renderVals() {
+var self = this, s = this.state;
+var accent = this.props.accent ?? '#2F7D4F';
+var DATA = [
+{ g: 'Hoy', id: 'cena', title: 'Es hora de registrar la cena', body: 'Te quedan 760 kcal para llegar a tu meta de hoy.', time: '19:30', href: 'QueCeno.dc.html', color: accent, icon: 'M12 8v4l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z', unread: true },
+{ g: 'Hoy', id: 'prot', title: 'Vas al 59% de tu proteína', body: 'Añade una fuente de proteína en la cena para acercarte a 140 g.', time: '16:05', href: 'Diario.dc.html', color: '#D9674A', icon: 'M4 20V10M10 20V4M16 20v-7M22 20H2', unread: true },
+{ g: 'Hoy', id: 'racha', title: '¡12 días seguidos!', body: 'Llevas casi dos semanas registrando todas tus comidas.', time: '08:00', href: 'Racha.dc.html', color: '#E4A53A', icon: 'M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-4-1-6 1-9.5Z', unread: false },
+{ g: 'Ayer', id: 'peso', title: 'Peso registrado: 78.6 kg', body: '0.3 kg menos que el lunes. ¡Sigue así!', time: 'Jueves 07:40', href: 'Progreso.dc.html', color: '#4F7FC4', icon: 'M4 21V4M4 4h12l-2 4 2 4H4', unread: false },
+{ g: 'Ayer', id: 'semana', title: 'Tu resumen semanal está listo', body: 'Media de 1,905 kcal y 4 de 5 días dentro de tu meta.', time: 'Jueves 20:00', href: 'Coach.dc.html', color: accent, icon: 'M3 4h18v16H3ZM3 10h18M9 4v16', unread: false }
+];
+var isUnread = function (d) { return d.unread && s.read.indexOf(d.id) === -1; };
+var count = DATA.filter(isUnread).length;
+var groups = ['Hoy', 'Ayer'].map(function (t) {
+return { title: t, items: DATA.filter(function (d) { return d.g === t; }).map(function (d) {
+var u = isUnread(d);
+return { href: d.href, title: d.title, body: d.body, time: d.time, color: d.color, icon: d.icon,
+dot: u ? accent : 'transparent',
+shadow: u ? '6px 6px 12px #C3CDC5, -6px -6px 12px #FFFFFF' : '3px 3px 7px #C3CDC5, -3px -3px 7px #FFFFFF',
+read: function () { self.setState({ read: s.read.concat([d.id]) }); } };
+}) };
+});
+return {
+accent: accent,
+groups: groups,
+unreadTxt: count ? count + (count === 1 ? ' sin leer' : ' sin leer') : 'Todo al día',
+readAll: function () { self.setState({ read: DATA.map(function (d) { return d.id; }) }); }
+};
+}
+}
+</script>
+</body>
+</html>

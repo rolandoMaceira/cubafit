@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Editar perfil</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#E7EDE8;color:#1D2A22}
+a{color:#2F7D4F;text-decoration:none}a:hover{color:#24613D}
+button{font-family:inherit;border:none;cursor:pointer}
+input::placeholder{color:#6B786F}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #E7EDE8; font-family: 'DM Sans', system-ui, sans-serif; color: #1D2A22; display: flex; flex-direction: column">
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 28px 24px 12px 24px; flex-shrink: 0">
+<a href="Perfil.dc.html" aria-label="Volver al perfil" style="width: 48px; height: 48px; border-radius: 50%; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+</a>
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 19px">Editar perfil</div>
+<div style="width: 48px; height: 48px"></div>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 10px 24px 24px 24px">
+
+<div style="align-self: center; position: relative">
+<div style="width: 104px; height: 104px; border-radius: 50%; background: #E7EDE8; box-shadow: 8px 8px 16px #C3CDC5, -8px -8px 16px #FFFFFF; display: flex; align-items: center; justify-content: center">
+<div style="width: 86px; height: 86px; border-radius: 50%; box-shadow: inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF; padding: 4px; box-sizing: border-box"><img src="../imagenes/avatar.jpg" alt="Foto de perfil" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; border-radius: 50%"></div>
+</div>
+<button aria-label="Cambiar foto" style="position: absolute; right: -4px; bottom: -4px; width: 40px; height: 40px; border-radius: 50%; background: {{accent}}; box-shadow: 3px 3px 7px #B7C2BA, -3px -3px 6px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #FFFFFF">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3Z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
+</button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="ep-nombre" style="font-size: 14px; font-weight: 600">Nombre</label>
+<input id="ep-nombre" type="text" value="{{name}}" onChange="{{onName}}" style="height: 50px; border-radius: 16px; border: none; background: #E7EDE8; box-shadow: inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF; padding: 0 16px; font-family: inherit; font-size: 15px; color: #1D2A22; outline: none">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="ep-correo" style="font-size: 14px; font-weight: 600">Correo electrónico</label>
+<input id="ep-correo" type="email" placeholder="tu@correo.com" style="height: 50px; border-radius: 16px; border: none; background: #E7EDE8; box-shadow: inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF; padding: 0 16px; font-family: inherit; font-size: 15px; color: #1D2A22; outline: none">
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 14px; font-weight: 600">Objetivo</div>
+<div style="border-radius: 18px; padding: 5px; box-shadow: inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{goals}}" as="g" hint-placeholder-count="3">
+<button onClick="{{g.pick}}" aria-pressed="{{g.pressed}}" style="height: 44px; border-radius: 14px; background: #E7EDE8; box-shadow: {{g.shadow}}; font-size: 13px; font-weight: 600; color: {{g.color}}">{{g.label}}</button>
+</sc-for>
+</div>
+</div>
+
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 17px; padding-top: 4px">Datos corporales</div>
+<sc-for list="{{fields}}" as="f" hint-placeholder-count="4">
+<div style="border-radius: 20px; background: #E7EDE8; box-shadow: 6px 6px 12px #C3CDC5, -6px -6px 12px #FFFFFF; padding: 10px 10px 10px 18px; display: flex; align-items: center; gap: 10px">
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px">
+<div style="font-size: 12px; color: #56645B">{{f.label}}</div>
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 20px">{{f.value}} <span style="font-size: 13px; font-weight: 500; color: #56645B">{{f.unit}}</span></div>
+</div>
+<button aria-label="{{f.lessLabel}}" onClick="{{f.less}}" style="width: 42px; height: 42px; border-radius: 50%; background: #E7EDE8; box-shadow: 4px 4px 8px #C3CDC5, -4px -4px 8px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"></path></svg>
+</button>
+<button aria-label="{{f.moreLabel}}" onClick="{{f.more}}" style="width: 42px; height: 42px; border-radius: 50%; background: #E7EDE8; box-shadow: 4px 4px 8px #C3CDC5, -4px -4px 8px #FFFFFF; display: flex; align-items: center; justify-content: center; color: {{accent}}">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+</button>
+</div>
+</sc-for>
+<div style="font-size: 12px; color: #56645B; line-height: 1.45">Si cambias estos datos, te propondremos nuevas metas diarias.</div>
+</div>
+
+<div style="display: flex; flex-shrink: 0; padding: 14px 24px 22px 24px; background: #E7EDE8; box-shadow: 0 -6px 14px rgba(195,205,197,0.55)">
+<a href="Perfil.dc.html" style="flex-grow: 1; height: 56px; border-radius: 18px; background: {{accent}}; box-shadow: 5px 5px 12px #B7C2BA, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #FFFFFF">Guardar cambios</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2F7D4F","options":["#2F7D4F","#1F7A72","#4C7A34","#3E6FB0"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { name: 'Rolando', goal: 0, age: 30, h: 175, w: 784, t: 740 }; }
+renderVals() {
+var self = this, s = this.state;
+var accent = this.props.accent ?? '#2F7D4F';
+function step(k, d, min) { var o = {}; o[k] = Math.max(min, s[k] + d); self.setState(o); }
+return {
+accent: accent,
+name: s.name,
+initial: (s.name.trim()[0] || '?').toUpperCase(),
+onName: function (e) { self.setState({ name: e.target.value }); },
+goals: ['Perder grasa', 'Mantener', 'Ganar músculo'].map(function (label, i) {
+var on = s.goal === i;
+return { label: label, pressed: on ? 'true' : 'false',
+shadow: on ? '3px 3px 6px #C3CDC5, -3px -3px 6px #FFFFFF' : 'none',
+color: on ? accent : '#56645B',
+pick: function () { self.setState({ goal: i }); } };
+}),
+fields: [
+{ label: 'Edad', value: s.age, unit: 'años', lessLabel: 'Restar un año', moreLabel: 'Sumar un año', less: function () { step('age', -1, 14); }, more: function () { step('age', 1, 14); } },
+{ label: 'Altura', value: s.h, unit: 'cm', lessLabel: 'Restar un centímetro', moreLabel: 'Sumar un centímetro', less: function () { step('h', -1, 120); }, more: function () { step('h', 1, 120); } },
+{ label: 'Peso actual', value: (s.w / 10).toFixed(1), unit: 'kg', lessLabel: 'Restar 0.1 kg', moreLabel: 'Sumar 0.1 kg', less: function () { step('w', -1, 300); }, more: function () { step('w', 1, 300); } },
+{ label: 'Peso meta', value: (s.t / 10).toFixed(1), unit: 'kg', lessLabel: 'Restar 0.1 kg a la meta', moreLabel: 'Sumar 0.1 kg a la meta', less: function () { step('t', -1, 300); }, more: function () { step('t', 1, 300); } }
+]
+};
+}
+}
+</script>
+</body>
+</html>

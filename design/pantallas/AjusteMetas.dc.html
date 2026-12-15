@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ajuste de metas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#E7EDE8;color:#1D2A22}
+a{color:#2F7D4F;text-decoration:none}a:hover{color:#24613D}
+button{font-family:inherit;border:none;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #E7EDE8; font-family: 'DM Sans', system-ui, sans-serif; color: #1D2A22; display: flex; flex-direction: column">
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 28px 24px 10px 24px; flex-shrink: 0">
+<a href="Coach.dc.html" aria-label="Volver al coach" style="width: 48px; height: 48px; border-radius: 50%; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+</a>
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 19px">Ajuste de metas</div>
+<div style="width: 48px; height: 48px"></div>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 8px 24px 24px 24px">
+
+<div style="flex-shrink: 0; border-radius: 24px; background: #E7EDE8; box-shadow: 8px 8px 16px #C3CDC5, -8px -8px 16px #FFFFFF; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 13px; color: #56645B">Peso · últimas 3 semanas</div>
+<div style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 24px">78.6 → 78.4 <span style="font-size: 13px; font-weight: 500; color: #56645B">kg</span></div>
+</div>
+<span style="font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 10px; box-shadow: inset 2px 2px 4px #C3CDC5, inset -2px -2px 4px #FFFFFF; color: #946A12">Estancado</span>
+</div>
+<svg width="306" height="84" viewBox="0 0 306 84" style="display: block">
+<line x1="0" y1="20" x2="306" y2="74" stroke="#9AA79E" stroke-width="2" stroke-dasharray="5 5"></line>
+<polyline points="0,20 50,24 100,30 150,28 200,27 250,29 306,28" fill="none" stroke="{{accent}}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline>
+<circle cx="300" cy="28" r="5" fill="{{accent}}"></circle>
+</svg>
+<div style="display: flex; gap: 14px; font-size: 12px; color: #56645B">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 3px; border-radius: 3px; background: {{accent}}"></span>Tu peso</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; border-top: 2px dashed #9AA79E"></span>Lo esperado (−1.0 kg)</span>
+</div>
+</div>
+
+<div style="flex-shrink: 0; font-size: 14px; line-height: 1.5; color: #3F4C44">Cumpliste tu meta 4 de cada 5 días, así que no es falta de esfuerzo: tu cuerpo se ha adaptado. Elige cómo quieres seguir.</div>
+
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="3">
+<button onClick="{{o.pick}}" role="radio" aria-checked="{{o.checked}}" style="flex-shrink: 0; border-radius: 20px; background: #E7EDE8; box-shadow: {{o.shadow}}; padding: 14px; display: flex; gap: 12px; text-align: left; color: #1D2A22">
+<span style="width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 2px 2px 4px #C3CDC5, inset -2px -2px 4px #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px"><span style="width: 12px; height: 12px; border-radius: 50%; background: {{o.dot}}"></span></span>
+<span style="flex-grow: 1; display: flex; flex-direction: column; gap: 4px">
+<span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-size: 15px; font-weight: 700">{{o.title}}</span><sc-if value="{{o.rec}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 8px; background: {{accent}}; color: #FFFFFF">Recomendado</span></sc-if></span>
+<span style="font-size: 13px; color: #56645B; line-height: 1.45">{{o.body}}</span>
+</span>
+</button>
+</sc-for>
+
+<div style="flex-shrink: 0; border-radius: 20px; box-shadow: inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 12px; font-weight: 700; color: #56645B; letter-spacing: 0.4px">TUS NUEVAS METAS</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; text-align: center">
+<div><div style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 17px; color: {{accent}}">{{kcal}}</div><div style="font-size: 11px; color: #56645B">kcal</div></div>
+<div><div style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 17px">140 g</div><div style="font-size: 11px; color: #56645B">Proteína</div></div>
+<div><div style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 17px">{{carb}} g</div><div style="font-size: 11px; color: #56645B">Carbos</div></div>
+<div><div style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 17px">{{fat}} g</div><div style="font-size: 11px; color: #56645B">Grasas</div></div>
+</div>
+</div>
+<div style="flex-shrink: 0; font-size: 12px; color: #56645B; line-height: 1.45">Nunca bajaremos de 1,500 kcal sin avisarte. Si tienes alguna condición médica, consulta con un profesional antes de cambiar tus metas.</div>
+</div>
+
+<div style="display: flex; gap: 12px; flex-shrink: 0; padding: 14px 24px 22px 24px; background: #E7EDE8; box-shadow: 0 -6px 14px rgba(195,205,197,0.55)">
+<a href="Coach.dc.html" style="flex-grow: 1; height: 56px; border-radius: 18px; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #1D2A22">Ahora no</a>
+<a href="Progreso.dc.html" style="flex-grow: 2; height: 56px; border-radius: 18px; background: {{accent}}; box-shadow: 5px 5px 12px #B7C2BA, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #FFFFFF">Aplicar cambio</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2F7D4F","options":["#2F7D4F","#1F7A72","#4C7A34","#3E6FB0"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { sel: 0 }; }
+renderVals() {
+var self = this, s = this.state;
+var accent = this.props.accent ?? '#2F7D4F';
+var OPTS = [
+{ title: 'Bajar 150 kcal al día', body: 'Tu meta pasa de 2,000 a 1,850 kcal. Mantienes la proteína y reducimos un poco carbos y grasas.', rec: true, kcal: '1,850', carb: 185, fat: 62 },
+{ title: 'Moverte un poco más', body: 'Mismas calorías, pero +2,000 pasos al día (unos 20 minutos de caminata).', rec: false, kcal: '2,000', carb: 220, fat: 65 },
+{ title: 'Esperar 2 semanas más', body: 'A veces el peso se estanca por retención de líquidos. Seguimos igual y volvemos a revisar.', rec: false, kcal: '2,000', carb: 220, fat: 65 }
+];
+var cur = OPTS[s.sel];
+return {
+accent: accent,
+opts: OPTS.map(function (o, i) {
+var on = i === s.sel;
+return { title: o.title, body: o.body, rec: o.rec, checked: on ? 'true' : 'false',
+shadow: on ? 'inset 5px 5px 10px #C3CDC5, inset -5px -5px 10px #FFFFFF' : '5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF',
+dot: on ? accent : 'transparent',
+pick: function () { self.setState({ sel: i }); } };
+}),
+kcal: cur.kcal, carb: cur.carb, fat: cur.fat
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Receta casera</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#E7EDE8;color:#1D2A22}
+a{color:#2F7D4F;text-decoration:none}a:hover{color:#24613D}
+button{font-family:inherit;border:none;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #E7EDE8; font-family: 'DM Sans', system-ui, sans-serif; color: #1D2A22; display: flex; flex-direction: column">
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 28px 24px 10px 24px; flex-shrink: 0">
+<a href="Buscar.dc.html" aria-label="Volver" style="width: 48px; height: 48px; border-radius: 50%; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+</a>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 1px">
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 19px">Receta casera</div>
+<div style="font-size: 12px; color: #56645B">Escanea mientras cocinas</div>
+</div>
+<div style="width: 48px; height: 48px"></div>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 8px 24px 24px 24px">
+
+<div style="flex-shrink: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 24px">Lentejas con verduras</div>
+<div style="font-size: 13px; color: #56645B">6 ingredientes · olla terminada 1,800 g</div>
+</div>
+
+<div style="flex-shrink: 0; border-radius: 24px; background: #E7EDE8; box-shadow: 8px 8px 16px #C3CDC5, -8px -8px 16px #FFFFFF; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 13px; color: #56645B">Raciones</div>
+<div style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 26px">{{rac}}</div>
+</div>
+<button aria-label="Menos raciones" onClick="{{less}}" style="width: 46px; height: 46px; border-radius: 50%; background: #E7EDE8; box-shadow: 4px 4px 8px #C3CDC5, -4px -4px 8px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"></path></svg></button>
+<button aria-label="Más raciones" onClick="{{more}}" style="width: 46px; height: 46px; border-radius: 50%; background: #E7EDE8; box-shadow: 4px 4px 8px #C3CDC5, -4px -4px 8px #FFFFFF; display: flex; align-items: center; justify-content: center; color: {{accent}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
+</div>
+<div style="border-radius: 18px; box-shadow: inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<span style="font-size: 13px; color: #56645B">Cada ración · {{racG}} g</span>
+<span style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 24px; color: {{accent}}">{{racKcal}} <span style="font-size: 13px; font-weight: 500; color: #56645B">kcal</span></span>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 13px">
+<span><b style="color: #D9674A">P</b> {{racP}} g</span><span><b style="color: #B7862A">C</b> {{racC}} g</span><span><b style="color: #4F7FC4">G</b> {{racF}} g</span><span style="color: #56645B">Total {{totKcal}} kcal</span>
+</div>
+</div>
+</div>
+
+<div style="flex-shrink: 0; display: flex; justify-content: space-between; align-items: center">
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 17px">Ingredientes (en crudo)</div>
+<a href="Scanner.dc.html" style="font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 4px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"></path></svg>Escanear otro</a>
+</div>
+<div style="flex-shrink: 0; border-radius: 20px; background: #E7EDE8; box-shadow: 6px 6px 12px #C3CDC5, -6px -6px 12px #FFFFFF; padding: 2px 16px; display: flex; flex-direction: column">
+<sc-for list="{{ings}}" as="i" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: {{i.border}}">
+<span style="width: 26px; height: 26px; border-radius: 50%; box-shadow: inset 2px 2px 4px #C3CDC5, inset -2px -2px 4px #FFFFFF; display: flex; align-items: center; justify-content: center; color: {{accent}}; flex-shrink: 0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 14px; font-weight: 600">{{i.name}}</span><span style="font-size: 12px; color: #56645B">{{i.how}}</span></span>
+<span style="font-size: 13px; color: #56645B">{{i.g}} g</span>
+<span style="width: 58px; text-align: right; font-size: 14px; font-weight: 600">{{i.kcal}}</span>
+</div>
+</sc-for>
+</div>
+<a href="ListaCompra.dc.html" style="flex-shrink: 0; height: 48px; border-radius: 16px; background: #E7EDE8; box-shadow: 4px 4px 8px #C3CDC5, -4px -4px 8px #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: {{accent}}">Añadir ingredientes a la lista de la compra</a>
+<div style="flex-shrink: 0; font-size: 12px; color: #56645B; line-height: 1.45">Pesamos la olla al terminar para calcular los gramos de cada ración. La receta se guarda y la puedes registrar con un toque.</div>
+</div>
+
+<div style="display: flex; gap: 12px; flex-shrink: 0; padding: 14px 24px 22px 24px; background: #E7EDE8; box-shadow: 0 -6px 14px rgba(195,205,197,0.55)">
+<button onClick="{{save}}" style="flex-grow: 1; height: 56px; border-radius: 18px; background: #E7EDE8; box-shadow: {{saveShadow}}; font-size: 15px; font-weight: 600; color: {{saveColor}}">{{saveTxt}}</button>
+<a href="Diario.dc.html" style="flex-grow: 2; height: 56px; border-radius: 18px; background: {{accent}}; box-shadow: 5px 5px 12px #B7C2BA, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #FFFFFF">Comer 1 ración</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2F7D4F","options":["#2F7D4F","#1F7A72","#4C7A34","#3E6FB0"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { rac: 4, saved: false }; }
+renderVals() {
+var self = this, s = this.state;
+var accent = this.props.accent ?? '#2F7D4F';
+var ING = [
+{ name: 'Lentejas pardinas', how: 'Código de barras', g: 300, k: 352, p: 24.6, c: 60, f: 1.1 },
+{ name: 'Tomate triturado', how: 'Código de barras', g: 200, k: 32, p: 1.5, c: 7, f: 0.2 },
+{ name: 'Zanahoria', how: 'Cámara', g: 150, k: 41, p: 0.9, c: 9.6, f: 0.2 },
+{ name: 'Cebolla', how: 'Cámara', g: 120, k: 40, p: 1.1, c: 9.3, f: 0.1 },
+{ name: 'Pimiento rojo', how: 'Cámara', g: 100, k: 31, p: 1, c: 6, f: 0.3 },
+{ name: 'Aceite de oliva', how: 'Voz · «2 cucharadas»', g: 30, k: 884, p: 0, c: 0, f: 100 }
+];
+var T = { k: 0, p: 0, c: 0, f: 0 };
+var ings = ING.map(function (x, i) {
+var m = x.g / 100; T.k += x.k * m; T.p += x.p * m; T.c += x.c * m; T.f += x.f * m;
+return { name: x.name, how: x.how, g: x.g, kcal: Math.round(x.k * m), border: i < ING.length - 1 ? '1px solid #D5DDD7' : 'none' };
+});
+var r = s.rac;
+var one = function (v) { var n = v / r; return n < 10 ? n.toFixed(1) : String(Math.round(n)); };
+return {
+accent: accent,
+ings: ings,
+rac: r,
+less: function () { self.setState({ rac: Math.max(1, r - 1) }); },
+more: function () { self.setState({ rac: Math.min(12, r + 1) }); },
+racG: Math.round(1800 / r),
+racKcal: Math.round(T.k / r),
+racP: one(T.p), racC: one(T.c), racF: one(T.f),
+totKcal: Math.round(T.k).toLocaleString('en-US'),
+save: function () { self.setState({ saved: !s.saved }); },
+saveTxt: s.saved ? 'Guardada ✓' : 'Guardar receta',
+saveShadow: s.saved ? 'inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF' : '5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF',
+saveColor: s.saved ? accent : '#1D2A22'
+};
+}
+}
+</script>
+</body>
+</html>

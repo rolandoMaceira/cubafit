@@ -1,0 +1,616 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "AjusteMetas.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "38 · Ajuste automático de metas",
+      "w": 390,
+      "x": 470,
+      "y": 14000
+    },
+    "Animo.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "42 · Ánimo y hambre",
+      "w": 390,
+      "x": 0,
+      "y": 16800
+    },
+    "AntesDespues.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "34 · Antes y después",
+      "w": 390,
+      "x": 0,
+      "y": 12600
+    },
+    "Ayuno.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "43 · Ayuno intermitente",
+      "w": 390,
+      "x": 470,
+      "y": 16800
+    },
+    "Bienvenida.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "1 · Bienvenida",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "Bloqueo.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "29 · Widgets en pantalla de bloqueo",
+      "w": 390,
+      "x": 470,
+      "y": 9800
+    },
+    "Buscar.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "17 · Buscar alimentos",
+      "w": 390,
+      "x": 0,
+      "y": 4200
+    },
+    "Calendario.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "19 · Calendario",
+      "w": 390,
+      "x": 0,
+      "y": 5600
+    },
+    "Carta.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "35 · Escanear carta de restaurante",
+      "w": 390,
+      "x": 470,
+      "y": 12600
+    },
+    "Coach.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "37 · Coach semanal",
+      "w": 390,
+      "x": 0,
+      "y": 14000
+    },
+    "CrearAlimento.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "18 · Crear alimento",
+      "w": 390,
+      "x": 470,
+      "y": 4200
+    },
+    "CrearCuenta.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "5 · Crear cuenta (onboarding 4/4)",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "Datos.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "2 · Tus datos (onboarding 1/4)",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "Detalle.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "15 · Resultado de un solo alimento",
+      "w": 390,
+      "x": 1410,
+      "y": 2800
+    },
+    "Diario.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "9 · Diario",
+      "w": 390,
+      "x": 470,
+      "y": 1400
+    },
+    "EditarPerfil.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "22 · Editar perfil",
+      "w": 390,
+      "x": 0,
+      "y": 7000
+    },
+    "Historial.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "16 · Escaneos recientes",
+      "w": 390,
+      "x": 1880,
+      "y": 2800
+    },
+    "Ingrediente.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "14 · Detalle de un ingrediente",
+      "w": 390,
+      "x": 940,
+      "y": 2800
+    },
+    "IniciarSesion.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "6 · Iniciar sesión",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "ListaCompra.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "39 · Lista de la compra",
+      "w": 390,
+      "x": 940,
+      "y": 14000
+    },
+    "Main.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "8 · Inicio",
+      "w": 390,
+      "x": 0,
+      "y": 1400
+    },
+    "MainOscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "31 · Inicio (modo oscuro)",
+      "w": 390,
+      "x": 0,
+      "y": 11200
+    },
+    "Metas.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "23 · Metas diarias",
+      "w": 390,
+      "x": 470,
+      "y": 7000
+    },
+    "Notificaciones.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "21 · Notificaciones",
+      "w": 390,
+      "x": 940,
+      "y": 5600
+    },
+    "Objetivo.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "3 · Objetivo y actividad (onboarding 2/4)",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "Perfil.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "11 · Perfil",
+      "w": 390,
+      "x": 1410,
+      "y": 1400
+    },
+    "Peso.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "20 · Registrar peso",
+      "w": 390,
+      "x": 470,
+      "y": 5600
+    },
+    "Plan.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "4 · Tu plan (onboarding 3/4)",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "Plato.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "13 · Plato con varios ingredientes",
+      "w": 390,
+      "x": 470,
+      "y": 2800
+    },
+    "PlatoOscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "33 · Plato (modo oscuro)",
+      "w": 390,
+      "x": 940,
+      "y": 11200
+    },
+    "Porcion3D.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "25 · Medir porción en 3D",
+      "w": 390,
+      "x": 0,
+      "y": 8400
+    },
+    "Progreso.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "10 · Progreso",
+      "w": 390,
+      "x": 940,
+      "y": 1400
+    },
+    "QueCeno.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "26 · ¿Qué ceno?",
+      "w": 390,
+      "x": 470,
+      "y": 8400
+    },
+    "Racha.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "27 · Racha flexible",
+      "w": 390,
+      "x": 940,
+      "y": 8400
+    },
+    "Receta.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "36 · Receta casera",
+      "w": 390,
+      "x": 940,
+      "y": 12600
+    },
+    "Recordatorios.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "41 · Recordatorios inteligentes",
+      "w": 390,
+      "x": 470,
+      "y": 15400
+    },
+    "Recuperar.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "7 · Recuperar contraseña",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "Retos.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "40 · Retos e insignias",
+      "w": 390,
+      "x": 0,
+      "y": 15400
+    },
+    "Scanner.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "12 · Escáner",
+      "w": 390,
+      "x": 0,
+      "y": 2800
+    },
+    "ScannerOscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "32 · Escáner (modo oscuro)",
+      "w": 390,
+      "x": 470,
+      "y": 11200
+    },
+    "Unidades.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "24 · Unidades",
+      "w": 390,
+      "x": 940,
+      "y": 7000
+    },
+    "Voz.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "28 · Registrar por voz",
+      "w": 390,
+      "x": 0,
+      "y": 9800
+    },
+    "WidgetsInicio.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "30 · Widgets de pantalla de inicio",
+      "w": 390,
+      "x": 940,
+      "y": 9800
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-09-25T15:00:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "flow1": {
+      "fill": "green",
+      "text": "Nuevo: Bienvenida › Empezar › 2 › 3 › 4 › 5 › Inicio (8).\nYa tiene cuenta: Bienvenida › 6 › Inicio (8). Contraseña olvidada: 6 › 7.",
+      "w": 320,
+      "x": 3290,
+      "y": 0
+    },
+    "flow10": {
+      "fill": "green",
+      "text": "34 desde «¿Te sobró comida?» en el Plato (13).\n35 desde «¿Cenas fuera?» en ¿Qué ceno? (26) o «Carta de restaurante» en Buscar (17).\n36 desde «Receta casera» en Buscar (17).",
+      "w": 320,
+      "x": 1410,
+      "y": 12600
+    },
+    "flow11": {
+      "fill": "green",
+      "text": "37 desde la tarjeta del coach en Progreso (10) o la notificación «Tu resumen semanal» (21).\n38 desde el consejo «Tu peso lleva 3 semanas casi igual» del coach.\n39 desde el coach o desde «Añadir ingredientes a la lista» en Receta (36).",
+      "w": 320,
+      "x": 1410,
+      "y": 14000
+    },
+    "flow12": {
+      "fill": "green",
+      "text": "40 desde «Ver retos e insignias» en Tu racha (27).\n41 desde «Recordatorios inteligentes» en Perfil (11).",
+      "w": 320,
+      "x": 940,
+      "y": 15400
+    },
+    "flow13": {
+      "fill": "green",
+      "text": "42 desde «¿Cómo te sientes?» en el Plato (13), después de registrar una comida.\n43 desde la tarjeta «Ayuno 16:8» en Inicio (8).",
+      "w": 320,
+      "x": 940,
+      "y": 16800
+    },
+    "flow2": {
+      "fill": "green",
+      "text": "Las 4 pestañas del menú inferior. El botón central del menú abre el escáner (12).",
+      "w": 320,
+      "x": 1880,
+      "y": 1400
+    },
+    "flow3": {
+      "fill": "green",
+      "text": "Varios alimentos › 13 › tocar uno › 14.\nUn solo alimento o código de barras › 15.\nHistorial desde el botón del reloj del escáner › 16.",
+      "w": 320,
+      "x": 2350,
+      "y": 2800
+    },
+    "flow4": {
+      "fill": "green",
+      "text": "Desde Diario › Cena › Añadir comida (17). Si no existe › Crear alimento (18). Modo Etiqueta del escáner › 18.",
+      "w": 320,
+      "x": 940,
+      "y": 4200
+    },
+    "flow5": {
+      "fill": "green",
+      "text": "Calendario desde Diario, peso desde Progreso, notificaciones desde la campana de Inicio.",
+      "w": 320,
+      "x": 1410,
+      "y": 5600
+    },
+    "flow6": {
+      "fill": "green",
+      "text": "Todo desde Perfil (11). Cerrar sesión vuelve a Bienvenida (1).",
+      "w": 320,
+      "x": 1410,
+      "y": 7000
+    },
+    "flow7": {
+      "fill": "green",
+      "text": "25 desde el botón «Medir en 3D» del escáner (12).\n26 desde Cena en Inicio (8) o la notificación de la cena (21).\n27 desde la tarjeta de racha en Progreso (10) o su notificación.",
+      "w": 320,
+      "x": 1410,
+      "y": 8400
+    },
+    "flow8": {
+      "fill": "green",
+      "text": "28 desde «Voz» en el escáner (12) o «Dictar» en el widget.\n29 y 30 viven fuera de la app: sus botones abren el escáner, ¿Qué ceno? o el diario.\nAgua: nueva tarjeta en Inicio (8) y Diario (9).\nCalidad del plato: en 13 y 15.",
+      "w": 320,
+      "x": 1410,
+      "y": 9800
+    },
+    "flow9": {
+      "fill": "green",
+      "text": "Se activa con el interruptor «Modo oscuro» de Perfil (11). Estas 3 pantallas están enlazadas entre sí: Inicio › Escáner › Plato.",
+      "w": 320,
+      "x": 1410,
+      "y": 11200
+    },
+    "n14": {
+      "fill": "green",
+      "text": "14: se abre al tocar un ingrediente en la 13. Guardar o Quitar devuelven al plato.",
+      "w": 390,
+      "x": 940,
+      "y": 3700
+    },
+    "n15": {
+      "fill": "green",
+      "text": "15: aparece cuando la cámara detecta UN solo alimento o lee un código de barras. Si detecta varios, va a la 13.",
+      "w": 390,
+      "x": 1410,
+      "y": 3700
+    },
+    "row1": {
+      "kind": "title1",
+      "maxW": 3210,
+      "text": "1 · Primer uso: bienvenida, plan y cuenta",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "row10": {
+      "kind": "title1",
+      "maxW": 1800,
+      "text": "10 · Escaneo más inteligente",
+      "w": 240,
+      "x": 0,
+      "y": 12300
+    },
+    "row11": {
+      "kind": "title1",
+      "maxW": 1800,
+      "text": "11 · Asistente",
+      "w": 240,
+      "x": 0,
+      "y": 13700
+    },
+    "row12": {
+      "kind": "title1",
+      "maxW": 1800,
+      "text": "12 · Hábitos",
+      "w": 240,
+      "x": 0,
+      "y": 15100
+    },
+    "row13": {
+      "kind": "title1",
+      "maxW": 1800,
+      "text": "13 · Salud integral",
+      "w": 240,
+      "x": 0,
+      "y": 16500
+    },
+    "row2": {
+      "kind": "title1",
+      "maxW": 1800,
+      "text": "2 · Inicio y menú inferior",
+      "w": 240,
+      "x": 0,
+      "y": 1100
+    },
+    "row3": {
+      "kind": "title1",
+      "maxW": 2270,
+      "text": "3 · Registrar comida con la cámara",
+      "w": 240,
+      "x": 0,
+      "y": 2500
+    },
+    "row4": {
+      "kind": "title1",
+      "maxW": 1800,
+      "text": "4 · Registrar comida a mano",
+      "w": 240,
+      "x": 0,
+      "y": 3900
+    },
+    "row5": {
+      "kind": "title1",
+      "maxW": 1800,
+      "text": "5 · Seguimiento",
+      "w": 240,
+      "x": 0,
+      "y": 5300
+    },
+    "row6": {
+      "kind": "title1",
+      "maxW": 1800,
+      "text": "6 · Perfil y ajustes",
+      "w": 240,
+      "x": 0,
+      "y": 6700
+    },
+    "row7": {
+      "kind": "title1",
+      "maxW": 1800,
+      "text": "7 · Funciones destacadas",
+      "w": 240,
+      "x": 0,
+      "y": 8100
+    },
+    "row8": {
+      "kind": "title1",
+      "maxW": 1800,
+      "text": "8 · Registro rápido y widgets",
+      "w": 240,
+      "x": 0,
+      "y": 9500
+    },
+    "row9": {
+      "kind": "title1",
+      "maxW": 1800,
+      "text": "9 · Modo oscuro",
+      "w": 240,
+      "x": 0,
+      "y": 10900
+    }
+  },
+  "order": [
+    "Bienvenida.dc.html",
+    "Datos.dc.html",
+    "Objetivo.dc.html",
+    "Plan.dc.html",
+    "CrearCuenta.dc.html",
+    "IniciarSesion.dc.html",
+    "Recuperar.dc.html",
+    "Main.dc.html",
+    "Diario.dc.html",
+    "Progreso.dc.html",
+    "Perfil.dc.html",
+    "Scanner.dc.html",
+    "Plato.dc.html",
+    "Ingrediente.dc.html",
+    "Detalle.dc.html",
+    "Historial.dc.html",
+    "Buscar.dc.html",
+    "CrearAlimento.dc.html",
+    "Calendario.dc.html",
+    "Peso.dc.html",
+    "Notificaciones.dc.html",
+    "EditarPerfil.dc.html",
+    "Metas.dc.html",
+    "Unidades.dc.html",
+    "Porcion3D.dc.html",
+    "QueCeno.dc.html",
+    "Racha.dc.html",
+    "Voz.dc.html",
+    "Bloqueo.dc.html",
+    "WidgetsInicio.dc.html",
+    "MainOscuro.dc.html",
+    "ScannerOscuro.dc.html",
+    "PlatoOscuro.dc.html",
+    "AntesDespues.dc.html",
+    "Carta.dc.html",
+    "Receta.dc.html",
+    "Coach.dc.html",
+    "AjusteMetas.dc.html",
+    "ListaCompra.dc.html",
+    "Retos.dc.html",
+    "Recordatorios.dc.html",
+    "Animo.dc.html",
+    "Ayuno.dc.html"
+  ],
+  "pages": [],
+  "title": "App de nutrición — Neumorfismo"
+}

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Progreso</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#E7EDE8;color:#1D2A22}
+a{color:#2F7D4F;text-decoration:none}a:hover{color:#24613D}
+button{font-family:inherit;border:none;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #E7EDE8; font-family: 'DM Sans', system-ui, sans-serif; color: #1D2A22; display: flex; flex-direction: column">
+
+<div style="display: flex; flex-direction: column; gap: 16px; padding: 28px 24px 12px 24px; flex-shrink: 0">
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 24px; height: 48px; display: flex; align-items: center">Progreso</div>
+<div style="border-radius: 18px; padding: 5px; box-shadow: inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ranges}}" as="r" hint-placeholder-count="3">
+<button onClick="{{r.pick}}" style="height: 40px; border-radius: 14px; background: #E7EDE8; box-shadow: {{r.shadow}}; font-size: 14px; font-weight: 600; color: {{r.color}}">{{r.label}}</button>
+</sc-for>
+</div>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; padding: 10px 24px 124px 24px">
+<a href="Coach.dc.html" style="flex-shrink: 0; border-radius: 22px; background: {{accent}}; box-shadow: 6px 6px 12px #B7C2BA, -6px -6px 12px #FFFFFF; padding: 14px 16px; display: flex; align-items: center; gap: 12px; color: #FFFFFF">
+<span style="width: 42px; height: 42px; border-radius: 14px; background: rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"></path><circle cx="12" cy="12" r="3"></circle></svg></span>
+<span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px; font-weight: 700">Tu coach semanal · 8/10</span><span style="font-size: 12px; opacity: 0.9">4 consejos nuevos para la próxima semana</span></span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+
+<div style="border-radius: 24px; background: #E7EDE8; box-shadow: 8px 8px 16px #C3CDC5, -8px -8px 16px #FFFFFF; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 13px; color: #56645B">Calorías · 21–27 sep</div>
+<div style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 26px">1,905 <span style="font-size: 13px; font-weight: 500; color: #56645B">kcal de media</span></div>
+</div>
+<div style="font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 10px; box-shadow: inset 2px 2px 4px #C3CDC5, inset -2px -2px 4px #FFFFFF; color: {{accent}}">Meta 2,000</div>
+</div>
+<div style="position: relative; height: 150px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; align-items: end; padding-bottom: 22px">
+<div style="position: absolute; left: 0; right: 0; bottom: 124px; border-top: 2px dashed #9AA79E"></div>
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="7">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative">
+<div style="width: 100%; height: 128px; border-radius: 12px; box-shadow: inset 3px 3px 6px #C3CDC5, inset -3px -3px 6px #FFFFFF; display: flex; align-items: flex-end; overflow: hidden">
+<div style="width: 100%; height: {{b.h}}; border-radius: 12px; background: {{b.fill}}"></div>
+</div>
+<div style="position: absolute; bottom: -22px; font-size: 12px; font-weight: {{b.weight}}; color: {{b.lc}}">{{b.l}}</div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 12px; color: #56645B">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: {{accent}}"></span>En meta</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #D9674A"></span>Por encima</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #8DC39F"></span>Hoy</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; border-top: 2px dashed #9AA79E"></span>Meta diaria</span>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<a href="Racha.dc.html" style="border-radius: 20px; background: #E7EDE8; box-shadow: 6px 6px 12px #C3CDC5, -6px -6px 12px #FFFFFF; padding: 16px; display: flex; flex-direction: column; gap: 6px; color: #1D2A22">
+<div style="width: 38px; height: 38px; border-radius: 12px; box-shadow: inset 3px 3px 6px #C3CDC5, inset -3px -3px 6px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #D9674A">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-4-1-6 1-9.5Z"></path></svg>
+</div>
+<div style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 22px">12 días</div>
+<div style="font-size: 12px; color: #56645B">Racha registrando comidas ›</div>
+</a>
+<div style="border-radius: 20px; background: #E7EDE8; box-shadow: 6px 6px 12px #C3CDC5, -6px -6px 12px #FFFFFF; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+<div style="width: 38px; height: 38px; border-radius: 12px; box-shadow: inset 3px 3px 6px #C3CDC5, inset -3px -3px 6px #FFFFFF; display: flex; align-items: center; justify-content: center; color: {{accent}}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>
+</div>
+<div style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 22px">4 de 5</div>
+<div style="font-size: 12px; color: #56645B">Días dentro de tu meta</div>
+</div>
+</div>
+
+<div style="border-radius: 24px; background: #E7EDE8; box-shadow: 8px 8px 16px #C3CDC5, -8px -8px 16px #FFFFFF; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 13px; color: #56645B">Peso · últimos 30 días</div>
+<div style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 26px">78.4 <span style="font-size: 13px; font-weight: 500; color: #56645B">kg</span></div>
+</div>
+<div style="font-size: 13px; font-weight: 600; color: {{accent}}">−1.6 kg</div>
+</div>
+<svg width="306" height="80" viewBox="0 0 306 80" style="display: block">
+<line x1="0" y1="79" x2="306" y2="79" stroke="#C3CDC5" stroke-width="1"></line>
+<polyline points="0,14 30,18 60,16 90,26 120,30 150,34 180,40 210,44 240,52 270,56 306,62" fill="none" stroke="{{accent}}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline>
+<circle cx="306" cy="62" r="5" fill="{{accent}}" stroke="#E7EDE8" stroke-width="2" transform="translate(-5 0)"></circle>
+</svg>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #56645B"><span>80.0 kg · 26 ago</span><span>Hoy</span></div>
+<a href="Peso.dc.html" style="height: 48px; border-radius: 16px; background: #E7EDE8; box-shadow: 4px 4px 8px #C3CDC5, -4px -4px 8px #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: {{accent}}">Registrar peso de hoy</a>
+</div>
+
+<div style="border-radius: 24px; background: #E7EDE8; box-shadow: 8px 8px 16px #C3CDC5, -8px -8px 16px #FFFFFF; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; color: #56645B">Macros medios de la semana</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span>Proteína</span><span style="font-weight: 600">128 / 140 g</span></div>
+<div style="height: 8px; border-radius: 8px; box-shadow: inset 2px 2px 4px #C3CDC5, inset -2px -2px 4px #FFFFFF; overflow: hidden"><div style="width: 91%; height: 100%; border-radius: 8px; background: #D9674A"></div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span>Carbohidratos</span><span style="font-weight: 600">205 / 220 g</span></div>
+<div style="height: 8px; border-radius: 8px; box-shadow: inset 2px 2px 4px #C3CDC5, inset -2px -2px 4px #FFFFFF; overflow: hidden"><div style="width: 93%; height: 100%; border-radius: 8px; background: #E4A53A"></div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span>Grasas</span><span style="font-weight: 600">61 / 65 g</span></div>
+<div style="height: 8px; border-radius: 8px; box-shadow: inset 2px 2px 4px #C3CDC5, inset -2px -2px 4px #FFFFFF; overflow: hidden"><div style="width: 94%; height: 100%; border-radius: 8px; background: #4F7FC4"></div></div>
+</div>
+</div>
+</div>
+
+<nav style="position: absolute; left: 16px; right: 16px; bottom: 20px; height: 76px; border-radius: 28px; background: #E7EDE8; box-shadow: 8px 8px 18px #C3CDC5, -8px -8px 18px #FFFFFF; display: flex; align-items: center; justify-content: space-around; padding: 0 8px">
+<a href="Main.dc.html" aria-label="Inicio" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #56645B">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"></path></svg>
+</a>
+<a href="Diario.dc.html" aria-label="Diario" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #56645B">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg>
+</a>
+<a href="Scanner.dc.html" aria-label="Escanear comida" style="width: 66px; height: 66px; border-radius: 50%; background: {{accent}}; box-shadow: 6px 6px 14px #B7C2BA, -6px -6px 14px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #FFFFFF; margin-top: -34px">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="3.5"></circle></svg>
+</a>
+<a href="Progreso.dc.html" aria-label="Progreso" style="width: 48px; height: 48px; border-radius: 16px; box-shadow: inset 3px 3px 6px #C3CDC5, inset -3px -3px 6px #FFFFFF; display: flex; align-items: center; justify-content: center; color: {{accent}}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>
+</a>
+<a href="Perfil.dc.html" aria-label="Perfil" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #56645B">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2F7D4F","options":["#2F7D4F","#1F7A72","#4C7A34","#3E6FB0"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { range: 0 }; }
+renderVals() {
+var accent = this.props.accent ?? '#2F7D4F';
+var self = this;
+var sel = this.state.range;
+var data = [1850, 2100, 1720, 1950, 1240, 0, 0];
+var L = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+return {
+accent: accent,
+ranges: ['Semana', 'Mes', 'Año'].map(function (label, i) {
+var on = i === sel;
+return { label: label,
+shadow: on ? '3px 3px 6px #C3CDC5, -3px -3px 6px #FFFFFF' : 'none',
+color: on ? accent : '#56645B',
+pick: function () { self.setState({ range: i }); } };
+}),
+bars: data.map(function (v, i) {
+var today = i === 4;
+return { l: L[i],
+h: Math.round(v / 2500 * 128) + 'px',
+fill: today ? '#8DC39F' : (v > 2000 ? '#D9674A' : accent),
+weight: today ? '700' : '500',
+lc: today ? '#1D2A22' : '#56645B' };
+})
+};
+}
+}
+</script>
+</body>
+</html>

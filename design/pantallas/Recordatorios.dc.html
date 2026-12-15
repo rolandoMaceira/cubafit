@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Recordatorios inteligentes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#E7EDE8;color:#1D2A22}
+a{color:#2F7D4F;text-decoration:none}a:hover{color:#24613D}
+button{font-family:inherit;border:none;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #E7EDE8; font-family: 'DM Sans', system-ui, sans-serif; color: #1D2A22; display: flex; flex-direction: column">
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 28px 24px 10px 24px; flex-shrink: 0">
+<a href="Perfil.dc.html" aria-label="Volver al perfil" style="width: 48px; height: 48px; border-radius: 50%; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+</a>
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 19px">Recordatorios</div>
+<div style="width: 48px; height: 48px"></div>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 8px 24px 28px 24px">
+
+<div style="flex-shrink: 0; border-radius: 18px; box-shadow: inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF; padding: 5px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+<button onClick="{{m.pick}}" aria-pressed="{{m.pressed}}" style="height: 42px; border-radius: 14px; background: #E7EDE8; box-shadow: {{m.shadow}}; font-size: 14px; font-weight: 600; color: {{m.color}}">{{m.label}}</button>
+</sc-for>
+</div>
+
+<div style="flex-shrink: 0; border-radius: 24px; background: #E7EDE8; box-shadow: 8px 8px 16px #C3CDC5, -8px -8px 16px #FFFFFF; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 36px; height: 36px; border-radius: 12px; box-shadow: inset 3px 3px 6px #C3CDC5, inset -3px -3px 6px #FFFFFF; display: flex; align-items: center; justify-content: center; color: {{accent}}; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"></path><circle cx="12" cy="12" r="3"></circle></svg></span>
+<div style="font-size: 14px; line-height: 1.4">{{introTxt}}</div>
+</div>
+<div style="position: relative; height: 54px; border-radius: 14px; box-shadow: inset 3px 3px 6px #C3CDC5, inset -3px -3px 6px #FFFFFF; overflow: hidden">
+<div style="position: absolute; left: 32%; width: 6%; top: 10px; bottom: 18px; border-radius: 6px; background: #E4A53A; opacity: 0.85"></div>
+<div style="position: absolute; left: 54%; width: 7%; top: 10px; bottom: 18px; border-radius: 6px; background: {{accent}}; opacity: 0.85"></div>
+<div style="position: absolute; left: 70%; width: 5%; top: 10px; bottom: 18px; border-radius: 6px; background: #9AA79E; opacity: 0.85"></div>
+<div style="position: absolute; left: 86%; width: 9%; top: 10px; bottom: 18px; border-radius: 6px; background: #4F7FC4; opacity: 0.85"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 2px; display: flex; justify-content: space-between; padding: 0 8px; font-size: 10px; color: #56645B"><span>0 h</span><span>6</span><span>12</span><span>18</span><span>24</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 11px; color: #56645B">
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 8px; height: 8px; border-radius: 2px; background: #E4A53A"></span>Desayuno</span>
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 8px; height: 8px; border-radius: 2px; background: {{accent}}"></span>Almuerzo</span>
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 8px; height: 8px; border-radius: 2px; background: #9AA79E"></span>Snack</span>
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 8px; height: 8px; border-radius: 2px; background: #4F7FC4"></span>Cena</span>
+</div>
+</div>
+
+<div style="flex-shrink: 0; border-radius: 20px; background: #E7EDE8; box-shadow: 6px 6px 12px #C3CDC5, -6px -6px 12px #FFFFFF; padding: 2px 16px; display: flex; flex-direction: column">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: {{r.border}}">
+<span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 600">{{r.name}}</span>
+<span style="font-size: 12px; color: #56645B">{{r.sub}}</span>
+</span>
+<span style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 15px; color: {{r.timeColor}}">{{r.time}}</span>
+<button role="switch" aria-checked="{{r.on}}" aria-label="{{r.name}}" onClick="{{r.flip}}" style="width: 52px; height: 30px; border-radius: 15px; background: #E7EDE8; box-shadow: inset 3px 3px 6px #C3CDC5, inset -3px -3px 6px #FFFFFF; position: relative; padding: 0; flex-shrink: 0">
+<span style="position: absolute; top: 4px; left: {{r.x}}; width: 22px; height: 22px; border-radius: 50%; background: {{r.knob}}; box-shadow: 2px 2px 4px #B7C2BA, -1px -1px 3px #FFFFFF"></span>
+</button>
+</div>
+</sc-for>
+</div>
+
+<div style="flex-shrink: 0; border-radius: 20px; background: #E7EDE8; box-shadow: 6px 6px 12px #C3CDC5, -6px -6px 12px #FFFFFF; padding: 14px 16px; display: flex; align-items: center; gap: 12px">
+<span style="width: 36px; height: 36px; border-radius: 12px; box-shadow: inset 3px 3px 6px #C3CDC5, inset -3px -3px 6px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #4F7FC4; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"></path></svg></span>
+<span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px; font-weight: 600">No molestar</span><span style="font-size: 12px; color: #56645B">Sin avisos de 22:30 a 7:00</span></span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#56645B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+</div>
+
+<div style="flex-shrink: 0; font-size: 12px; color: #56645B; line-height: 1.45">Si registras una comida antes de la hora, el aviso no llega. Nunca más de 4 avisos al día.</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2F7D4F","options":["#2F7D4F","#1F7A72","#4C7A34","#3E6FB0"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { mode: 0, on: [true, true, true, false, true] }; }
+renderVals() {
+var self = this, s = this.state;
+var accent = this.props.accent ?? '#2F7D4F';
+var smart = s.mode === 0;
+var R = [
+{ name: 'Desayuno', smart: 'Sueles desayunar a las 8:10', fixed: 'Todos los días', tS: '8:40', tF: '8:00' },
+{ name: 'Almuerzo', smart: 'Sueles comer a las 13:20', fixed: 'Todos los días', tS: '14:00', tF: '13:00' },
+{ name: 'Cena', smart: 'Sueles cenar a las 21:05 · fines de semana 22:00', fixed: 'Todos los días', tS: '21:45', tF: '21:00' },
+{ name: 'Snack', smart: 'Solo si vas bajo de proteína', fixed: 'Todos los días', tS: '17:00', tF: '17:00' },
+{ name: 'Pesarte', smart: 'Los lunes, al despertar', fixed: 'Lunes', tS: '7:30', tF: '7:30' }
+];
+return {
+accent: accent,
+modes: ['Inteligente', 'Horas fijas'].map(function (l, i) {
+var on = s.mode === i;
+return { label: l, pressed: on ? 'true' : 'false', shadow: on ? '3px 3px 6px #C3CDC5, -3px -3px 6px #FFFFFF' : 'none', color: on ? accent : '#56645B',
+pick: function () { self.setState({ mode: i }); } };
+}),
+introTxt: smart ? 'Aprendimos tu horario de las últimas 3 semanas. Te avisamos solo si se te pasa una comida.' : 'Recibirás los avisos siempre a la misma hora, aunque ya hayas registrado.',
+rows: R.map(function (r, i) {
+var on = s.on[i];
+return { name: r.name, sub: smart ? r.smart : r.fixed, time: smart ? r.tS : r.tF,
+timeColor: on ? '#1D2A22' : '#9AA79E', on: on ? 'true' : 'false',
+x: on ? '26px' : '4px', knob: on ? accent : '#E7EDE8',
+border: i < R.length - 1 ? '1px solid #D5DDD7' : 'none',
+flip: function () { var n = s.on.slice(); n[i] = !n[i]; self.setState({ on: n }); } };
+})
+};
+}
+}
+</script>
+</body>
+</html>

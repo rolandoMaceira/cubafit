@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tus datos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#E7EDE8;color:#1D2A22}
+a{color:#2F7D4F;text-decoration:none}a:hover{color:#24613D}
+button{font-family:inherit;border:none;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #E7EDE8; font-family: 'DM Sans', system-ui, sans-serif; color: #1D2A22; display: flex; flex-direction: column">
+
+<div style="display: flex; flex-direction: column; gap: 18px; padding: 28px 24px 8px 24px; flex-shrink: 0">
+<div style="display: flex; align-items: center; gap: 16px">
+<a href="Bienvenida.dc.html" aria-label="Volver" style="width: 48px; height: 48px; border-radius: 50%; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22; flex-shrink: 0">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+</a>
+<div style="flex-grow: 1; height: 10px; border-radius: 10px; box-shadow: inset 2px 2px 4px #C3CDC5, inset -2px -2px 4px #FFFFFF; overflow: hidden"><div style="width: 25%; height: 100%; border-radius: 10px; background: {{accent}}"></div></div>
+<div style="font-size: 13px; font-weight: 600; color: #56645B">1 de 4</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 28px">Cuéntanos de ti</div>
+<div style="font-size: 15px; color: #56645B; line-height: 1.45">Con estos datos calculamos cuánta energía necesitas al día.</div>
+</div>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 12px 24px 24px 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 14px; font-weight: 600">Sexo</div>
+<div style="border-radius: 18px; padding: 5px; box-shadow: inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{sexes}}" as="s" hint-placeholder-count="2">
+<button onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" style="height: 46px; border-radius: 14px; background: #E7EDE8; box-shadow: {{s.shadow}}; font-size: 15px; font-weight: 600; color: {{s.color}}">{{s.label}}</button>
+</sc-for>
+</div>
+</div>
+
+<sc-for list="{{fields}}" as="f" hint-placeholder-count="3">
+<div style="border-radius: 22px; background: #E7EDE8; box-shadow: 6px 6px 12px #C3CDC5, -6px -6px 12px #FFFFFF; padding: 14px 14px 14px 18px; display: flex; align-items: center; gap: 12px">
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 13px; color: #56645B">{{f.label}}</div>
+<div style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 26px">{{f.value}} <span style="font-size: 14px; font-weight: 500; color: #56645B">{{f.unit}}</span></div>
+</div>
+<button aria-label="{{f.lessLabel}}" onClick="{{f.less}}" style="width: 46px; height: 46px; border-radius: 50%; background: #E7EDE8; box-shadow: 4px 4px 8px #C3CDC5, -4px -4px 8px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"></path></svg>
+</button>
+<button aria-label="{{f.moreLabel}}" onClick="{{f.more}}" style="width: 46px; height: 46px; border-radius: 50%; background: #E7EDE8; box-shadow: 4px 4px 8px #C3CDC5, -4px -4px 8px #FFFFFF; display: flex; align-items: center; justify-content: center; color: {{accent}}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+</button>
+</div>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-shrink: 0; padding: 14px 24px 26px 24px; background: #E7EDE8; box-shadow: 0 -6px 14px rgba(195,205,197,0.55)">
+<a href="Objetivo.dc.html" style="flex-grow: 1; height: 58px; border-radius: 20px; background: {{accent}}; box-shadow: 6px 6px 14px #B7C2BA, -6px -6px 12px #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; color: #FFFFFF">Continuar</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2F7D4F","options":["#2F7D4F","#1F7A72","#4C7A34","#3E6FB0"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { sex: 0, age: 30, h: 175, w: 784 }; }
+renderVals() {
+var self = this, s = this.state;
+var accent = this.props.accent ?? '#2F7D4F';
+function step(key, d, min) { var o = {}; o[key] = Math.max(min, s[key] + d); self.setState(o); }
+return {
+accent: accent,
+sexes: ['Hombre', 'Mujer'].map(function (label, i) {
+var on = s.sex === i;
+return { label: label, pressed: on ? 'true' : 'false',
+shadow: on ? '3px 3px 6px #C3CDC5, -3px -3px 6px #FFFFFF' : 'none',
+color: on ? accent : '#56645B',
+pick: function () { self.setState({ sex: i }); } };
+}),
+fields: [
+{ label: 'Edad', value: s.age, unit: 'años', lessLabel: 'Restar un año', moreLabel: 'Sumar un año',
+less: function () { step('age', -1, 14); }, more: function () { step('age', 1, 14); } },
+{ label: 'Altura', value: s.h, unit: 'cm', lessLabel: 'Restar un centímetro', moreLabel: 'Sumar un centímetro',
+less: function () { step('h', -1, 120); }, more: function () { step('h', 1, 120); } },
+{ label: 'Peso actual', value: (s.w / 10).toFixed(1), unit: 'kg', lessLabel: 'Restar 0.1 kg', moreLabel: 'Sumar 0.1 kg',
+less: function () { step('w', -1, 300); }, more: function () { step('w', 1, 300); } }
+]
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Crear alimento</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#E7EDE8;color:#1D2A22}
+a{color:#2F7D4F;text-decoration:none}a:hover{color:#24613D}
+button{font-family:inherit;border:none;cursor:pointer}
+input::placeholder{color:#6B786F}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #E7EDE8; font-family: 'DM Sans', system-ui, sans-serif; color: #1D2A22; display: flex; flex-direction: column">
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 28px 24px 12px 24px; flex-shrink: 0">
+<a href="Buscar.dc.html" aria-label="Volver a la búsqueda" style="width: 48px; height: 48px; border-radius: 50%; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+</a>
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 19px">Crear alimento</div>
+<div style="width: 48px; height: 48px"></div>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 10px 24px 24px 24px">
+
+<a href="Scanner.dc.html" style="border-radius: 20px; background: #E7EDE8; box-shadow: 6px 6px 12px #C3CDC5, -6px -6px 12px #FFFFFF; padding: 14px 16px; display: flex; align-items: center; gap: 14px; color: #1D2A22">
+<span style="width: 44px; height: 44px; border-radius: 14px; box-shadow: inset 3px 3px 6px #C3CDC5, inset -3px -3px 6px #FFFFFF; display: flex; align-items: center; justify-content: center; color: {{accent}}; flex-shrink: 0">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h4"></path></svg>
+</span>
+<span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Escanear la etiqueta</span><span style="font-size: 12px; color: #56645B">Rellenamos los datos por ti</span></span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#56645B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+
+<div style="display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 600; color: #56645B"><span style="flex-grow: 1; height: 1px; background: #C3CDC5"></span>O A MANO<span style="flex-grow: 1; height: 1px; background: #C3CDC5"></span></div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="ca-nombre" style="font-size: 14px; font-weight: 600">Nombre</label>
+<input id="ca-nombre" type="text" value="{{name}}" onChange="{{onName}}" placeholder="Ej.: Tortilla de mi abuela" style="height: 50px; border-radius: 16px; border: none; background: #E7EDE8; box-shadow: inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF; padding: 0 16px; font-family: inherit; font-size: 15px; color: #1D2A22; outline: none">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="ca-marca" style="font-size: 14px; font-weight: 600">Marca <span style="font-weight: 400; color: #56645B">(opcional)</span></label>
+<input id="ca-marca" type="text" placeholder="Ej.: Casera" style="height: 50px; border-radius: 16px; border: none; background: #E7EDE8; box-shadow: inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF; padding: 0 16px; font-family: inherit; font-size: 15px; color: #1D2A22; outline: none">
+</div>
+
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 17px; padding-top: 4px">Información nutricional</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{fields}}" as="f" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="{{f.id}}" style="font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{f.color}}"></span>{{f.label}}</label>
+<div style="position: relative">
+<input id="{{f.id}}" type="number" inputmode="decimal" min="0" value="{{f.value}}" onChange="{{f.onChange}}" style="width: 100%; box-sizing: border-box; height: 50px; border-radius: 16px; border: none; background: #E7EDE8; box-shadow: inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF; padding: 0 44px 0 16px; font-family: inherit; font-size: 16px; font-weight: 600; color: #1D2A22; outline: none">
+<span style="position: absolute; right: 14px; top: 15px; font-size: 13px; color: #56645B">{{f.unit}}</span>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div style="border-radius: 20px; box-shadow: inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF; padding: 14px 16px; display: flex; align-items: center; gap: 10px">
+<span style="width: 26px; height: 26px; border-radius: 50%; background: {{chkBg}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px; font-weight: 700">{{chkIcon}}</span>
+<div style="font-size: 13px; line-height: 1.4">Por sus macros serían <b>{{fromMacros}} kcal</b>. {{chkTxt}}</div>
+</div>
+</div>
+
+<div style="display: flex; flex-shrink: 0; padding: 14px 24px 22px 24px; background: #E7EDE8; box-shadow: 0 -6px 14px rgba(195,205,197,0.55)">
+<a href="Buscar.dc.html" style="flex-grow: 1; height: 56px; border-radius: 18px; background: {{accent}}; box-shadow: 5px 5px 12px #B7C2BA, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #FFFFFF">Guardar alimento</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2F7D4F","options":["#2F7D4F","#1F7A72","#4C7A34","#3E6FB0"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { name: 'Tortilla de patata casera', v: { por: '150', kcal: '290', p: '10', c: '24', f: '17' } }; }
+renderVals() {
+var self = this, s = this.state;
+var accent = this.props.accent ?? '#2F7D4F';
+var n = function (k) { var x = parseFloat(s.v[k]); return isNaN(x) ? 0 : x; };
+var defs = [
+{ k: 'por', label: 'Porción', unit: 'g', color: '#9AA79E' },
+{ k: 'kcal', label: 'Calorías', unit: 'kcal', color: accent },
+{ k: 'p', label: 'Proteína', unit: 'g', color: '#D9674A' },
+{ k: 'c', label: 'Carbohidratos', unit: 'g', color: '#E4A53A' },
+{ k: 'f', label: 'Grasas', unit: 'g', color: '#4F7FC4' }
+];
+var calc = Math.round(n('p') * 4 + n('c') * 4 + n('f') * 9);
+var diff = n('kcal') - calc;
+var ok = Math.abs(diff) <= Math.max(15, calc * 0.1);
+return {
+accent: accent,
+name: s.name,
+onName: function (e) { self.setState({ name: e.target.value }); },
+fields: defs.map(function (d) {
+return { id: 'ca-' + d.k, label: d.label, unit: d.unit, color: d.color, value: s.v[d.k],
+onChange: function (e) { var v = Object.assign({}, s.v); v[d.k] = e.target.value; self.setState({ v: v }); } };
+}),
+fromMacros: calc,
+chkBg: ok ? '#2F7D4F' : '#C0662A',
+chkIcon: ok ? '✓' : '!',
+chkTxt: ok ? 'Coincide con las calorías que pusiste.' : 'Revisa los valores: no coinciden con las calorías.'
+};
+}
+}
+</script>
+</body>
+</html>

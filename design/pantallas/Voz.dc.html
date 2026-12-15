@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Registrar por voz</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#E7EDE8;color:#1D2A22}
+a{color:#2F7D4F;text-decoration:none}a:hover{color:#24613D}
+button{font-family:inherit;border:none;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #E7EDE8; font-family: 'DM Sans', system-ui, sans-serif; color: #1D2A22; display: flex; flex-direction: column">
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 28px 24px 10px 24px; flex-shrink: 0">
+<a href="Scanner.dc.html" aria-label="Volver al escáner" style="width: 48px; height: 48px; border-radius: 50%; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+</a>
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 19px">Dictar comida</div>
+<div style="width: 48px; height: 48px"></div>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; padding: 8px 24px 24px 24px">
+
+<div style="flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 6px">
+<button onClick="{{toggle}}" aria-pressed="{{listenP}}" aria-label="{{micLabel}}" style="width: 150px; height: 150px; border-radius: 50%; background: #E7EDE8; box-shadow: {{micOuter}}; display: flex; align-items: center; justify-content: center; padding: 0">
+<span style="width: 104px; height: 104px; border-radius: 50%; background: {{micBg}}; box-shadow: {{micInner}}; display: flex; align-items: center; justify-content: center; color: {{micFg}}">
+<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"></path></svg>
+</span>
+</button>
+<div style="display: flex; align-items: flex-end; gap: 4px; height: 28px">
+<sc-for list="{{wave}}" as="w" hint-placeholder-count="15">
+<span style="width: 4px; height: {{w.h}}; border-radius: 4px; background: {{w.c}}"></span>
+</sc-for>
+</div>
+<div style="font-size: 14px; font-weight: 600; color: {{statusColor}}">{{status}}</div>
+</div>
+
+<div style="flex-shrink: 0; border-radius: 22px; box-shadow: inset 5px 5px 10px #C3CDC5, inset -5px -5px 10px #FFFFFF; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 12px; font-weight: 600; color: #56645B; letter-spacing: 0.4px">LO QUE ENTENDIMOS</div>
+<div style="font-size: 17px; line-height: 1.45">{{transcript}}</div>
+</div>
+
+<sc-if value="{{done}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 17px">Alimentos detectados</div>
+<div style="font-size: 14px; font-weight: 700; color: {{accent}}">323 kcal</div>
+</div>
+<div style="border-radius: 20px; background: #E7EDE8; box-shadow: 6px 6px 12px #C3CDC5, -6px -6px 12px #FFFFFF; padding: 2px 16px; display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid #D5DDD7"><div style="flex-grow: 1"><div style="font-size: 14px; font-weight: 600">Huevos revueltos</div><div style="font-size: 12px; color: #56645B">2 unidades · 120 g · P 12 · C 2 · G 13</div></div><div style="font-size: 14px; font-weight: 600">179</div></div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid #D5DDD7"><div style="flex-grow: 1"><div style="font-size: 14px; font-weight: 600">Tostada de pan integral</div><div style="font-size: 12px; color: #56645B">1 rebanada · 32 g · P 4 · C 13 · G 1</div></div><div style="font-size: 14px; font-weight: 600">79</div></div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 11px 0"><div style="flex-grow: 1"><div style="font-size: 14px; font-weight: 600">Café con leche semidesnatada</div><div style="font-size: 12px; color: #56645B">1 taza · 200 ml · P 4 · C 6 · G 2.5</div></div><div style="font-size: 14px; font-weight: 600">65</div></div>
+</div>
+<div style="font-size: 12px; color: #56645B; line-height: 1.45">Toca un alimento para cambiar la cantidad. Consejo: di las cantidades («200 gramos», «una taza») para más precisión.</div>
+</div>
+</sc-if>
+</div>
+
+<div style="display: flex; flex-shrink: 0; padding: 14px 24px 22px 24px; background: #E7EDE8; box-shadow: 0 -6px 14px rgba(195,205,197,0.55)">
+<a href="Diario.dc.html" style="flex-grow: 1; height: 56px; border-radius: 18px; background: {{accent}}; box-shadow: 5px 5px 12px #B7C2BA, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #FFFFFF; opacity: {{ctaOp}}">Añadir a la cena</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2F7D4F","options":["#2F7D4F","#1F7A72","#4C7A34","#3E6FB0"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { listening: false }; }
+renderVals() {
+var self = this, s = this.state;
+var accent = this.props.accent ?? '#2F7D4F';
+var L = s.listening;
+var H = [8, 14, 22, 12, 26, 18, 10, 24, 16, 28, 12, 20, 9, 15, 6];
+return {
+accent: accent,
+toggle: function () { self.setState({ listening: !L }); },
+listenP: L ? 'true' : 'false',
+micLabel: L ? 'Detener' : 'Hablar',
+micOuter: L ? 'inset 8px 8px 16px #C3CDC5, inset -8px -8px 16px #FFFFFF' : '10px 10px 20px #C3CDC5, -10px -10px 20px #FFFFFF',
+micInner: L ? '4px 4px 10px rgba(0,0,0,0.18)' : 'inset 5px 5px 10px #C3CDC5, inset -5px -5px 10px #FFFFFF',
+micBg: L ? accent : '#E7EDE8',
+micFg: L ? '#FFFFFF' : accent,
+wave: H.map(function (h) { return { h: (L ? h : 4) + 'px', c: L ? accent : '#C3CDC5' }; }),
+status: L ? 'Escuchando… toca para terminar' : 'Toca el micrófono y di lo que comiste',
+statusColor: L ? accent : '#56645B',
+transcript: L ? '«Dos huevos revueltos, una tostada…»' : '«Dos huevos revueltos, una tostada integral y un café con leche»',
+done: !L,
+ctaOp: L ? '0.5' : '1'
+};
+}
+}
+</script>
+</body>
+</html>

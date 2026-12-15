@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Widgets de pantalla de inicio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#DCE3DD;color:#1D2A22}
+a{color:#2F7D4F;text-decoration:none}a:hover{color:#24613D}
+button{font-family:inherit;border:none;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #DCE3DD; font-family: 'DM Sans', system-ui, sans-serif; color: #1D2A22; display: flex; flex-direction: column; gap: 14px; padding: 40px 24px 24px 24px">
+
+<div style="font-size: 12px; font-weight: 700; color: #56645B; letter-spacing: 0.5px">PEQUEÑOS</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px">
+<a href="Main.dc.html" style="height: 160px; border-radius: 30px; background: #E7EDE8; box-shadow: 8px 8px 16px #BCC6BF, -8px -8px 16px #FAFCFA; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: space-between; color: #1D2A22">
+<div style="align-self: stretch; font-size: 11px; font-weight: 700; color: #56645B">RESTANTES</div>
+<div style="width: 92px; height: 92px; position: relative; display: flex; align-items: center; justify-content: center; border-radius: 50%; box-shadow: inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF">
+<svg width="92" height="92" viewBox="0 0 92 92" style="position: absolute; left: 0; top: 0; transform: rotate(-90deg)"><circle cx="46" cy="46" r="36" fill="none" stroke="#D5DDD7" stroke-width="8"></circle><circle cx="46" cy="46" r="36" fill="none" stroke="{{accent}}" stroke-width="8" stroke-linecap="round" stroke-dasharray="140.2 226.2"></circle></svg>
+<div style="display: flex; flex-direction: column; align-items: center"><span style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 22px; line-height: 1">760</span><span style="font-size: 10px; color: #56645B">kcal</span></div>
+</div>
+<div style="height: 4px"></div>
+</a>
+<div style="height: 160px; border-radius: 30px; background: #E7EDE8; box-shadow: 8px 8px 16px #BCC6BF, -8px -8px 16px #FAFCFA; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+<div style="font-size: 11px; font-weight: 700; color: #56645B">AGUA</div>
+<div style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 26px; color: #3E6FB0">{{waterL}} <span style="font-size: 13px; font-weight: 500; color: #56645B">/ 2.5 L</span></div>
+<button onClick="{{addWater}}" style="height: 42px; border-radius: 14px; background: #E7EDE8; box-shadow: 4px 4px 8px #C3CDC5, -4px -4px 8px #FFFFFF; font-size: 14px; font-weight: 700; color: #3E6FB0">+ 1 vaso</button>
+</div>
+</div>
+
+<div style="font-size: 12px; font-weight: 700; color: #56645B; letter-spacing: 0.5px; padding-top: 10px">MEDIANO</div>
+<div style="border-radius: 30px; background: #E7EDE8; box-shadow: 8px 8px 16px #BCC6BF, -8px -8px 16px #FAFCFA; padding: 16px; display: flex; gap: 16px; align-items: center">
+<div style="width: 104px; height: 104px; position: relative; display: flex; align-items: center; justify-content: center; border-radius: 50%; box-shadow: inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF; flex-shrink: 0">
+<svg width="104" height="104" viewBox="0 0 104 104" style="position: absolute; left: 0; top: 0; transform: rotate(-90deg)"><circle cx="52" cy="52" r="42" fill="none" stroke="#D5DDD7" stroke-width="9"></circle><circle cx="52" cy="52" r="42" fill="none" stroke="{{accent}}" stroke-width="9" stroke-linecap="round" stroke-dasharray="163.6 263.9"></circle></svg>
+<div style="display: flex; flex-direction: column; align-items: center"><span style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 24px; line-height: 1">760</span><span style="font-size: 10px; color: #56645B">kcal restantes</span></div>
+</div>
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-direction: column; gap: 3px"><div style="display: flex; justify-content: space-between; font-size: 12px"><span>Proteína</span><b>82/140 g</b></div><div style="height: 6px; border-radius: 6px; background: #D5DDD7; overflow: hidden"><div style="width: 59%; height: 100%; background: #D9674A"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 3px"><div style="display: flex; justify-content: space-between; font-size: 12px"><span>Carbos</span><b>150/220 g</b></div><div style="height: 6px; border-radius: 6px; background: #D5DDD7; overflow: hidden"><div style="width: 68%; height: 100%; background: #E4A53A"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 3px"><div style="display: flex; justify-content: space-between; font-size: 12px"><span>Grasas</span><b>38/65 g</b></div><div style="height: 6px; border-radius: 6px; background: #D5DDD7; overflow: hidden"><div style="width: 58%; height: 100%; background: #4F7FC4"></div></div></div>
+</div>
+</div>
+
+<div style="font-size: 12px; font-weight: 700; color: #56645B; letter-spacing: 0.5px; padding-top: 10px">ACCIONES RÁPIDAS</div>
+<div style="border-radius: 30px; background: #E7EDE8; box-shadow: 8px 8px 16px #BCC6BF, -8px -8px 16px #FAFCFA; padding: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<a href="Scanner.dc.html" style="height: 78px; border-radius: 20px; background: {{accent}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 12px; font-weight: 700; color: #FFFFFF">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="3.5"></circle></svg>Escanear</a>
+<a href="Voz.dc.html" style="height: 78px; border-radius: 20px; background: #E7EDE8; box-shadow: 4px 4px 8px #C3CDC5, -4px -4px 8px #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 12px; font-weight: 700; color: #1D2A22">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v4"></path></svg>Dictar</a>
+<a href="Diario.dc.html" style="height: 78px; border-radius: 20px; background: #E7EDE8; box-shadow: 4px 4px 8px #C3CDC5, -4px -4px 8px #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 12px; font-weight: 700; color: #1D2A22">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5M12 7v5l3 2"></path></svg>Repetir</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2F7D4F","options":["#2F7D4F","#1F7A72","#4C7A34","#3E6FB0"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { glasses: 5 }; }
+renderVals() {
+var self = this, g = this.state.glasses;
+return {
+accent: this.props.accent ?? '#2F7D4F',
+waterL: (g * 0.25).toFixed(2).replace(/0$/, ''),
+addWater: function () { self.setState({ glasses: Math.min(12, g + 1) }); }
+};
+}
+}
+</script>
+</body>
+</html>

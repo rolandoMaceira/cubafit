@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>¿Qué ceno?</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#E7EDE8;color:#1D2A22}
+a{color:#2F7D4F;text-decoration:none}a:hover{color:#24613D}
+button{font-family:inherit;border:none;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #E7EDE8; font-family: 'DM Sans', system-ui, sans-serif; color: #1D2A22; display: flex; flex-direction: column">
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 28px 24px 10px 24px; flex-shrink: 0">
+<a href="Main.dc.html" aria-label="Volver al inicio" style="width: 48px; height: 48px; border-radius: 50%; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+</a>
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 19px">¿Qué ceno?</div>
+<button aria-label="Ver otras ideas" onClick="{{shuffle}}" style="width: 48px; height: 48px; border-radius: 50%; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; color: {{accent}}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path><path d="M21 3v5h-5"></path></svg>
+</button>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 8px 24px 24px 24px">
+
+<div style="flex-shrink: 0; border-radius: 22px; box-shadow: inset 5px 5px 10px #C3CDC5, inset -5px -5px 10px #FFFFFF; padding: 14px 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; color: #56645B">Para cerrar el día te quedan</div>
+<div style="display: flex; align-items: baseline; justify-content: space-between">
+<div style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 28px; color: {{accent}}">760 <span style="font-size: 14px; font-weight: 500; color: #56645B">kcal</span></div>
+<div style="display: flex; gap: 10px; font-size: 13px">
+<span><span style="color: #D9674A; font-weight: 700">P</span> 58 g</span>
+<span><span style="color: #B7862A; font-weight: 700">C</span> 70 g</span>
+<span><span style="color: #4F7FC4; font-weight: 700">G</span> 27 g</span>
+</div>
+</div>
+</div>
+
+<a href="Carta.dc.html" style="flex-shrink: 0; border-radius: 20px; background: #E7EDE8; box-shadow: 6px 6px 12px #C3CDC5, -6px -6px 12px #FFFFFF; padding: 12px 14px; display: flex; align-items: center; gap: 12px; color: #1D2A22">
+<span style="width: 40px; height: 40px; border-radius: 13px; box-shadow: inset 3px 3px 6px #C3CDC5, inset -3px -3px 6px #FFFFFF; display: flex; align-items: center; justify-content: center; color: {{accent}}; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2ZM8 8h6M8 12h6M8 16h4"></path></svg></span>
+<span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 14px; font-weight: 600">¿Cenas fuera?</span><span style="font-size: 12px; color: #56645B">Escanea la carta y te decimos qué pedir</span></span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#56645B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+
+<div style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -24px; padding: 2px 24px 8px 24px; flex-shrink: 0">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+<button onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" style="flex-shrink: 0; height: 38px; padding: 0 14px; border-radius: 13px; background: #E7EDE8; box-shadow: {{f.shadow}}; font-size: 13px; font-weight: 600; color: {{f.color}}">{{f.label}}</button>
+</sc-for>
+</div>
+
+<div style="font-size: 12px; color: #56645B; flex-shrink: 0">Basado en lo que sueles comer y en lo que te falta hoy.</div>
+
+<sc-for list="{{ideas}}" as="it" hint-placeholder-count="3">
+<button onClick="{{it.pick}}" aria-pressed="{{it.pressed}}" style="flex-shrink: 0; border-radius: 22px; background: #E7EDE8; box-shadow: {{it.shadow}}; padding: 12px; display: flex; flex-direction: column; gap: 10px; text-align: left; color: #1D2A22">
+<span style="display: flex; gap: 12px; align-items: center; width: 100%">
+<span style="width: 72px; height: 72px; border-radius: 18px; overflow: hidden; flex-shrink: 0; box-shadow: inset 3px 3px 6px #C3CDC5, inset -3px -3px 6px #FFFFFF; display: flex; align-items: center; justify-content: center; background: #FFFFFF">
+<img src="{{it.img}}" alt="{{it.name}}" style="width: 72px; height: 72px; object-fit: cover; display: block">
+</span>
+<span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 15px; font-weight: 600; line-height: 1.25">{{it.name}}</span>
+<span style="font-size: 12px; color: #56645B">{{it.meta}}</span>
+<span style="font-size: 12px; color: #3F4C44">{{it.kcal}} kcal · P {{it.p}} · C {{it.c}} · G {{it.f}}</span>
+</span>
+<span style="width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 2px 2px 4px #C3CDC5, inset -2px -2px 4px #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+<span style="width: 12px; height: 12px; border-radius: 50%; background: {{it.dot}}"></span>
+</span>
+</span>
+<span style="display: flex; align-items: center; gap: 10px; width: 100%">
+<span style="flex-grow: 1; height: 8px; border-radius: 8px; box-shadow: inset 2px 2px 4px #C3CDC5, inset -2px -2px 4px #FFFFFF; overflow: hidden; display: block"><span style="display: block; height: 100%; width: {{it.matchW}}; border-radius: 8px; background: {{accent}}"></span></span>
+<span style="font-size: 12px; font-weight: 700; color: {{accent}}; white-space: nowrap">Encaja {{it.match}}%</span>
+</span>
+<span style="font-size: 12px; color: #56645B; line-height: 1.4">{{it.why}}</span>
+</button>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-shrink: 0; padding: 14px 24px 22px 24px; background: #E7EDE8; box-shadow: 0 -6px 14px rgba(195,205,197,0.55)">
+<a href="Diario.dc.html" style="flex-grow: 1; height: 56px; border-radius: 18px; background: {{accent}}; box-shadow: 5px 5px 12px #B7C2BA, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #FFFFFF">{{cta}}</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2F7D4F","options":["#2F7D4F","#1F7A72","#4C7A34","#3E6FB0"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { sel: 0, filter: 0, round: 0 }; }
+renderVals() {
+var self = this, s = this.state;
+var accent = this.props.accent ?? '#2F7D4F';
+var PLATE = '../imagenes/plato.jpg';
+var POLLO = '../imagenes/pollo-arroz.jpg';
+var BROC = '../imagenes/brocoli.jpg';
+var AVENA = '../imagenes/avena.jpg';
+var ALL = [
+{ name: 'Pollo con huevo y verduras', meta: 'Como tu plato del miércoles · 15 min', img: PLATE, kcal: 408, p: 60, c: 17, f: 12, match: 95, tags: [0, 1], why: 'Cubre toda la proteína que te falta y deja margen de calorías.' },
+{ name: 'Salmón con brócoli y arroz', meta: 'Nuevo para ti · 20 min', img: BROC, kcal: 507, p: 39, c: 42, f: 20, match: 88, tags: [0], why: 'Aporta grasas saludables; te quedarías a 19 g de tu meta de proteína.' },
+{ name: 'Pollo, arroz y ensalada', meta: 'Tu almuerzo de hoy · 15 min', img: POLLO, kcal: 610, p: 53, c: 55, f: 17, match: 90, tags: [0, 1], why: 'Muy cerca de todo lo que te queda, pero repetirías comida.' },
+{ name: 'Tortilla de claras con avena', meta: 'Vegetariano · 10 min', img: AVENA, kcal: 390, p: 34, c: 45, f: 8, match: 82, tags: [1, 2], why: 'Ligera y rápida; te sobrarían calorías para un postre.' }
+];
+var FILTERS = ['Para ti', 'Rápido', 'Vegetariano', 'Alto en proteína'];
+var list = ALL.filter(function (x) { return s.filter === 0 || s.filter === 3 || x.tags.indexOf(s.filter) !== -1; });
+if (s.filter === 3) list = list.slice().sort(function (a, b) { return b.p - a.p; });
+if (s.round % 2 === 1) list = list.slice().reverse();
+var sel = Math.min(s.sel, list.length - 1);
+return {
+accent: accent,
+shuffle: function () { self.setState({ round: s.round + 1, sel: 0 }); },
+filters: FILTERS.map(function (l, i) {
+var on = s.filter === i;
+return { label: l, pressed: on ? 'true' : 'false',
+shadow: on ? 'inset 3px 3px 6px #C3CDC5, inset -3px -3px 6px #FFFFFF' : '4px 4px 8px #C3CDC5, -4px -4px 8px #FFFFFF',
+color: on ? accent : '#3F4C44',
+pick: function () { self.setState({ filter: i, sel: 0 }); } };
+}),
+ideas: list.slice(0, 3).map(function (x, i) {
+var on = i === sel;
+return Object.assign({}, x, { pressed: on ? 'true' : 'false',
+shadow: on ? 'inset 5px 5px 10px #C3CDC5, inset -5px -5px 10px #FFFFFF' : '6px 6px 12px #C3CDC5, -6px -6px 12px #FFFFFF',
+dot: on ? accent : 'transparent', matchW: x.match + '%',
+pick: function () { self.setState({ sel: i }); } });
+}),
+cta: list.length ? 'Añadir a la cena · ' + list[sel].kcal + ' kcal' : 'Añadir a la cena'
+};
+}
+}
+</script>
+</body>
+</html>

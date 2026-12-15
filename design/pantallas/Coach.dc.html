@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Coach semanal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#E7EDE8;color:#1D2A22}
+a{color:#2F7D4F;text-decoration:none}a:hover{color:#24613D}
+button{font-family:inherit;border:none;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #E7EDE8; font-family: 'DM Sans', system-ui, sans-serif; color: #1D2A22; display: flex; flex-direction: column">
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 28px 24px 10px 24px; flex-shrink: 0">
+<a href="Progreso.dc.html" aria-label="Volver a progreso" style="width: 48px; height: 48px; border-radius: 50%; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+</a>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 1px">
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 19px">Tu coach semanal</div>
+<div style="font-size: 12px; color: #56645B">Semana del 21 al 27 sep</div>
+</div>
+<div style="width: 48px; height: 48px"></div>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 8px 24px 28px 24px">
+
+<div style="flex-shrink: 0; border-radius: 26px; background: #E7EDE8; box-shadow: 8px 8px 16px #C3CDC5, -8px -8px 16px #FFFFFF; padding: 18px; display: flex; align-items: center; gap: 16px">
+<div style="width: 86px; height: 86px; border-radius: 50%; box-shadow: inset 5px 5px 10px #C3CDC5, inset -5px -5px 10px #FFFFFF; position: relative; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+<svg width="86" height="86" viewBox="0 0 86 86" style="position: absolute; left: 0; top: 0; transform: rotate(-90deg)"><circle cx="43" cy="43" r="35" fill="none" stroke="#D5DDD7" stroke-width="7"></circle><circle cx="43" cy="43" r="35" fill="none" stroke="{{accent}}" stroke-width="7" stroke-linecap="round" stroke-dasharray="175.9 219.9"></circle></svg>
+<div style="display: flex; flex-direction: column; align-items: center"><span style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 24px; line-height: 1">8</span><span style="font-size: 11px; color: #56645B">de 10</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 20px">¡Buena semana, Rolando!</div>
+<div style="font-size: 13px; color: #56645B; line-height: 1.45">4 de 5 días en meta y tu proteína mejoró. Hay dos cosas que te harían avanzar más.</div>
+</div>
+</div>
+
+<div style="flex-shrink: 0; font-family: Outfit, sans-serif; font-weight: 600; font-size: 17px; padding-top: 4px">Lo que vimos esta semana</div>
+
+<sc-for list="{{insights}}" as="i" hint-placeholder-count="4">
+<div style="flex-shrink: 0; border-radius: 20px; background: #E7EDE8; box-shadow: 6px 6px 12px #C3CDC5, -6px -6px 12px #FFFFFF; padding: 14px; display: flex; gap: 12px">
+<span style="width: 40px; height: 40px; border-radius: 13px; box-shadow: inset 3px 3px 6px #C3CDC5, inset -3px -3px 6px #FFFFFF; display: flex; align-items: center; justify-content: center; color: {{i.color}}; flex-shrink: 0">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{i.icon}}"></path></svg>
+</span>
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 14px; font-weight: 700">{{i.title}}</div>
+<div style="font-size: 13px; color: #56645B; line-height: 1.45">{{i.body}}</div>
+<sc-if value="{{i.hasAction}}" hint-placeholder-val="{{ true }}"><a href="{{i.href}}" style="align-self: flex-start; margin-top: 4px; height: 36px; padding: 0 14px; border-radius: 12px; background: #E7EDE8; box-shadow: 3px 3px 6px #C3CDC5, -3px -3px 6px #FFFFFF; display: flex; align-items: center; font-size: 13px; font-weight: 600">{{i.action}} ›</a></sc-if>
+</div>
+</div>
+</sc-for>
+
+<div style="flex-shrink: 0; font-family: Outfit, sans-serif; font-weight: 600; font-size: 17px; padding-top: 4px">Tus retos para la próxima semana</div>
+<div style="flex-shrink: 0; border-radius: 20px; background: #E7EDE8; box-shadow: 6px 6px 12px #C3CDC5, -6px -6px 12px #FFFFFF; padding: 4px 14px; display: flex; flex-direction: column">
+<sc-for list="{{goals}}" as="g" hint-placeholder-count="3">
+<button onClick="{{g.toggle}}" role="checkbox" aria-checked="{{g.checked}}" style="display: flex; align-items: center; gap: 12px; padding: 12px 0; background: transparent; text-align: left; border-bottom: {{g.border}}; color: #1D2A22">
+<span style="width: 26px; height: 26px; border-radius: 8px; background: {{g.boxBg}}; box-shadow: {{g.boxShadow}}; display: flex; align-items: center; justify-content: center; color: #FFFFFF; flex-shrink: 0; font-size: 14px; font-weight: 700">{{g.mark}}</span>
+<span style="flex-grow: 1; font-size: 14px">{{g.label}}</span>
+</button>
+</sc-for>
+</div>
+
+<a href="ListaCompra.dc.html" style="flex-shrink: 0; height: 56px; border-radius: 18px; background: {{accent}}; box-shadow: 5px 5px 12px #B7C2BA, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 600; color: #FFFFFF">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12ZM6 6 5 3H2M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"></path></svg>Ver lista de la compra de la semana</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2F7D4F","options":["#2F7D4F","#1F7A72","#4C7A34","#3E6FB0"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { done: [true, false, false] }; }
+renderVals() {
+var self = this, s = this.state;
+var accent = this.props.accent ?? '#2F7D4F';
+var INS = [
+{ color: '#D9674A', icon: 'M3 4h18v16H3ZM3 10h18M9 4v16', title: 'Los fines de semana comes ~400 kcal más', body: 'Sábado y domingo sueles pasar de 2,300 kcal, sobre todo en la cena. Planificarla con antelación ayuda mucho.', action: 'Planificar la cena del sábado', href: 'QueCeno.dc.html' },
+{ color: accent, icon: 'M4 20V10M10 20V4M16 20v-7M22 20H2', title: 'Tu proteína subió: 128 g de media', body: '14 g más que la semana pasada. Ya estás al 91 % de tu meta.', action: '', href: '' },
+{ color: '#946A12', icon: 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z', title: 'Cenaste tarde 3 días', body: 'Después de las 22:00 comes porciones más grandes. Intenta cenar antes de las 21:30.', action: '', href: '' },
+{ color: '#4F7FC4', icon: 'M4 21V4M4 4h12l-2 4 2 4H4', title: 'Tu peso lleva 3 semanas casi igual', body: 'Has bajado solo 0.2 kg desde el 4 de septiembre. Podemos ajustar tus metas.', action: 'Revisar ajuste de metas', href: 'AjusteMetas.dc.html' }
+];
+var GOALS = ['Registrar todas las comidas del fin de semana', 'Añadir verdura en la cena 5 días', 'Beber 2 L de agua al día'];
+return {
+accent: accent,
+insights: INS.map(function (x) { return Object.assign({}, x, { hasAction: !!x.action }); }),
+goals: GOALS.map(function (l, i) {
+var on = s.done[i];
+return { label: l, checked: on ? 'true' : 'false', mark: on ? '✓' : '',
+boxBg: on ? accent : '#E7EDE8',
+boxShadow: on ? 'none' : 'inset 2px 2px 4px #C3CDC5, inset -2px -2px 4px #FFFFFF',
+border: i < GOALS.length - 1 ? '1px solid #D5DDD7' : 'none',
+toggle: function () { var n = s.done.slice(); n[i] = !n[i]; self.setState({ done: n }); } };
+})
+};
+}
+}
+</script>
+</body>
+</html>

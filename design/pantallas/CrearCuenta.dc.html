@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Crear cuenta</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#E7EDE8;color:#1D2A22}
+a{color:#2F7D4F;text-decoration:none}a:hover{color:#24613D}
+button{font-family:inherit;border:none;cursor:pointer}
+input::placeholder{color:#6B786F}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #E7EDE8; font-family: 'DM Sans', system-ui, sans-serif; color: #1D2A22; display: flex; flex-direction: column">
+
+<div style="display: flex; align-items: center; gap: 16px; padding: 28px 24px 8px 24px; flex-shrink: 0">
+<a href="Plan.dc.html" aria-label="Volver al plan" style="width: 48px; height: 48px; border-radius: 50%; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22; flex-shrink: 0">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+</a>
+<div style="flex-grow: 1; height: 10px; border-radius: 10px; box-shadow: inset 2px 2px 4px #C3CDC5, inset -2px -2px 4px #FFFFFF; overflow: hidden"><div style="width: 100%; height: 100%; border-radius: 10px; background: {{accent}}"></div></div>
+<div style="font-size: 13px; font-weight: 600; color: #56645B">4 de 4</div>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 12px 24px 24px 24px">
+<div style="display: flex; flex-direction: column; gap: 6px; flex-shrink: 0">
+<div style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 28px">Guarda tu plan</div>
+<div style="font-size: 15px; color: #56645B; line-height: 1.45">Crea tu cuenta para no perder tus metas y registrar desde cualquier teléfono.</div>
+</div>
+
+<div style="border-radius: 18px; box-shadow: inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF; padding: 12px 16px; display: flex; align-items: center; gap: 12px; flex-shrink: 0">
+<span style="width: 36px; height: 36px; border-radius: 12px; background: #E7EDE8; box-shadow: 3px 3px 6px #C3CDC5, -3px -3px 6px #FFFFFF; display: flex; align-items: center; justify-content: center; color: {{accent}}; flex-shrink: 0">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+</span>
+<div style="font-size: 13px; line-height: 1.4"><b>2,000 kcal al día</b> · P 140 g · C 220 g · G 65 g<br><span style="color: #56645B">Perder grasa · ritmo moderado</span></div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px; flex-shrink: 0">
+<label for="cc-nombre" style="font-size: 14px; font-weight: 600">Nombre</label>
+<input id="cc-nombre" type="text" autocomplete="given-name" value="{{name}}" onChange="{{onName}}" placeholder="¿Cómo te llamas?" style="height: 50px; border-radius: 16px; border: none; background: #E7EDE8; box-shadow: inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF; padding: 0 16px; font-family: inherit; font-size: 15px; color: #1D2A22; outline: none">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; flex-shrink: 0">
+<label for="cc-correo" style="font-size: 14px; font-weight: 600">Correo electrónico</label>
+<input id="cc-correo" type="email" autocomplete="email" value="{{email}}" onChange="{{onEmail}}" placeholder="tu@correo.com" style="height: 50px; border-radius: 16px; border: none; background: #E7EDE8; box-shadow: inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF; padding: 0 16px; font-family: inherit; font-size: 15px; color: #1D2A22; outline: none">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; flex-shrink: 0">
+<label for="cc-pass" style="font-size: 14px; font-weight: 600">Contraseña</label>
+<div style="position: relative">
+<input id="cc-pass" type="{{passType}}" autocomplete="new-password" value="{{pass}}" onChange="{{onPass}}" placeholder="Mínimo 8 caracteres" style="width: 100%; box-sizing: border-box; height: 50px; border-radius: 16px; border: none; background: #E7EDE8; box-shadow: inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF; padding: 0 56px 0 16px; font-family: inherit; font-size: 15px; color: #1D2A22; outline: none">
+<button aria-label="{{eyeLabel}}" onClick="{{toggleEye}}" style="position: absolute; right: 3px; top: 3px; width: 44px; height: 44px; border-radius: 12px; background: transparent; display: flex; align-items: center; justify-content: center; color: #56645B">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="4">
+<span style="height: 6px; border-radius: 6px; background: {{b.c}}"></span>
+</sc-for>
+</div>
+<div style="font-size: 12px; color: #56645B">{{strength}}</div>
+</div>
+
+<label style="display: flex; align-items: flex-start; gap: 12px; font-size: 13px; line-height: 1.45; color: #3F4C44; cursor: pointer; flex-shrink: 0">
+<input type="checkbox" checked="{{terms}}" onChange="{{toggleTerms}}" style="width: 22px; height: 22px; margin: 0; accent-color: {{accent}}; flex-shrink: 0">
+<span>Acepto los <a href="#">términos</a> y la <a href="#">política de privacidad</a>.</span>
+</label>
+
+<a href="Main.dc.html" style="flex-shrink: 0; height: 58px; border-radius: 20px; background: {{accent}}; box-shadow: 6px 6px 14px #B7C2BA, -6px -6px 12px #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; color: #FFFFFF">Crear cuenta</a>
+
+<div style="display: flex; align-items: center; gap: 12px; font-size: 13px; color: #56645B; flex-shrink: 0"><span style="flex-grow: 1; height: 1px; background: #C3CDC5"></span>o regístrate con<span style="flex-grow: 1; height: 1px; background: #C3CDC5"></span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; flex-shrink: 0">
+<a href="Main.dc.html" style="height: 52px; border-radius: 18px; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #1D2A22">Google</a>
+<a href="Main.dc.html" style="height: 52px; border-radius: 18px; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #1D2A22">Apple</a>
+</div>
+
+<div style="text-align: center; font-size: 14px; color: #56645B; flex-shrink: 0">¿Ya tienes cuenta? <a href="IniciarSesion.dc.html" style="font-weight: 600">Inicia sesión</a></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2F7D4F","options":["#2F7D4F","#1F7A72","#4C7A34","#3E6FB0"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { name: '', email: '', pass: '', show: false, terms: false }; }
+renderVals() {
+var self = this, s = this.state;
+var accent = this.props.accent ?? '#2F7D4F';
+var p = s.pass, score = 0;
+if (p.length >= 8) score++;
+if (/[A-Z]/.test(p) && /[a-z]/.test(p)) score++;
+if (/\d/.test(p)) score++;
+if (/[^A-Za-z0-9]/.test(p) || p.length >= 12) score++;
+var colors = ['#C3CDC5', '#D9674A', '#E4A53A', '#8DC39F', accent];
+var labels = ['Usa al menos 8 caracteres, con números y mayúsculas', 'Débil', 'Regular', 'Buena', 'Muy segura'];
+return {
+accent: accent,
+name: s.name, email: s.email, pass: s.pass,
+onName: function (e) { self.setState({ name: e.target.value }); },
+onEmail: function (e) { self.setState({ email: e.target.value }); },
+onPass: function (e) { self.setState({ pass: e.target.value }); },
+passType: s.show ? 'text' : 'password',
+eyeLabel: s.show ? 'Ocultar contraseña' : 'Mostrar contraseña',
+toggleEye: function () { self.setState({ show: !s.show }); },
+bars: [0, 1, 2, 3].map(function (i) { return { c: i < score ? colors[score] : '#D5DDD7' }; }),
+strength: p ? 'Seguridad: ' + labels[score] : labels[0],
+terms: s.terms,
+toggleTerms: function () { self.setState({ terms: !s.terms }); }
+};
+}
+}
+</script>
+</body>
+</html>

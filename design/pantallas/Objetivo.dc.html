@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tu objetivo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#E7EDE8;color:#1D2A22}
+a{color:#2F7D4F;text-decoration:none}a:hover{color:#24613D}
+button{font-family:inherit;border:none;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #E7EDE8; font-family: 'DM Sans', system-ui, sans-serif; color: #1D2A22; display: flex; flex-direction: column">
+
+<div style="display: flex; flex-direction: column; gap: 18px; padding: 28px 24px 8px 24px; flex-shrink: 0">
+<div style="display: flex; align-items: center; gap: 16px">
+<a href="Datos.dc.html" aria-label="Volver" style="width: 48px; height: 48px; border-radius: 50%; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22; flex-shrink: 0">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+</a>
+<div style="flex-grow: 1; height: 10px; border-radius: 10px; box-shadow: inset 2px 2px 4px #C3CDC5, inset -2px -2px 4px #FFFFFF; overflow: hidden"><div style="width: 50%; height: 100%; border-radius: 10px; background: {{accent}}"></div></div>
+<div style="font-size: 13px; font-weight: 600; color: #56645B">2 de 4</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 28px">¿Qué quieres lograr?</div>
+<div style="font-size: 15px; color: #56645B; line-height: 1.45">Puedes cambiarlo cuando quieras desde tu perfil.</div>
+</div>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; padding: 12px 24px 24px 24px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{goals}}" as="g" hint-placeholder-count="3">
+<button onClick="{{g.pick}}" aria-pressed="{{g.pressed}}" style="border-radius: 20px; background: #E7EDE8; box-shadow: {{g.shadow}}; padding: 14px 16px; display: flex; align-items: center; gap: 14px; text-align: left; color: #1D2A22">
+<span style="width: 44px; height: 44px; border-radius: 14px; background: #E7EDE8; box-shadow: {{g.iconShadow}}; display: flex; align-items: center; justify-content: center; color: {{g.iconColor}}; flex-shrink: 0">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{g.icon}}"></path></svg>
+</span>
+<span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 16px; font-weight: 600">{{g.label}}</span>
+<span style="font-size: 13px; color: #56645B">{{g.hint}}</span>
+</span>
+<span style="width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 2px 2px 4px #C3CDC5, inset -2px -2px 4px #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+<span style="width: 12px; height: 12px; border-radius: 50%; background: {{g.dot}}"></span>
+</span>
+</button>
+</sc-for>
+</div>
+
+<sc-if value="{{isLose}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 14px; font-weight: 600">Ritmo</div>
+<div style="border-radius: 18px; padding: 5px; box-shadow: inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{paces}}" as="p" hint-placeholder-count="3">
+<button onClick="{{p.pick}}" aria-pressed="{{p.pressed}}" style="height: 54px; border-radius: 14px; background: #E7EDE8; box-shadow: {{p.shadow}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; color: {{p.color}}">
+<span style="font-size: 14px; font-weight: 600">{{p.label}}</span>
+<span style="font-size: 11px; font-weight: 500">{{p.hint}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 14px; font-weight: 600">Nivel de actividad</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{acts}}" as="a" hint-placeholder-count="4">
+<button onClick="{{a.pick}}" aria-pressed="{{a.pressed}}" style="border-radius: 16px; background: #E7EDE8; box-shadow: {{a.shadow}}; padding: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; color: {{a.color}}">
+<span style="font-size: 14px; font-weight: 600">{{a.label}}</span>
+<span style="font-size: 12px; color: #56645B">{{a.hint}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div style="display: flex; flex-shrink: 0; padding: 14px 24px 26px 24px; background: #E7EDE8; box-shadow: 0 -6px 14px rgba(195,205,197,0.55)">
+<a href="Plan.dc.html" style="flex-grow: 1; height: 58px; border-radius: 20px; background: {{accent}}; box-shadow: 6px 6px 14px #B7C2BA, -6px -6px 12px #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; color: #FFFFFF">Calcular mi plan</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2F7D4F","options":["#2F7D4F","#1F7A72","#4C7A34","#3E6FB0"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { goal: 0, pace: 1, act: 1 }; }
+renderVals() {
+var self = this, s = this.state;
+var accent = this.props.accent ?? '#2F7D4F';
+var RAISED = '5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF';
+var INSET = 'inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF';
+var goals = [
+{ label: 'Perder grasa', hint: 'Déficit calórico moderado', icon: 'M12 5v14M6 13l6 6 6-6' },
+{ label: 'Mantener mi peso', hint: 'Comer lo que gastas', icon: 'M5 9h14M5 15h14' },
+{ label: 'Ganar músculo', hint: 'Superávit y más proteína', icon: 'M12 19V5M6 11l6-6 6 6' }
+];
+var paces = [
+{ label: 'Suave', hint: '−0.25 kg/sem' },
+{ label: 'Moderado', hint: '−0.35 kg/sem' },
+{ label: 'Rápido', hint: '−0.5 kg/sem' }
+];
+var acts = [
+{ label: 'Sedentaria', hint: 'Poco o nada de ejercicio' },
+{ label: 'Ligera', hint: '1–3 días por semana' },
+{ label: 'Moderada', hint: '3–5 días por semana' },
+{ label: 'Alta', hint: '6–7 días por semana' }
+];
+return {
+accent: accent,
+isLose: s.goal === 0,
+goals: goals.map(function (g, i) {
+var on = s.goal === i;
+return { label: g.label, hint: g.hint, icon: g.icon, pressed: on ? 'true' : 'false',
+shadow: on ? INSET : RAISED,
+iconShadow: on ? '3px 3px 6px #C3CDC5, -3px -3px 6px #FFFFFF' : 'inset 3px 3px 6px #C3CDC5, inset -3px -3px 6px #FFFFFF',
+iconColor: on ? accent : '#56645B',
+dot: on ? accent : 'transparent',
+pick: function () { self.setState({ goal: i }); } };
+}),
+paces: paces.map(function (p, i) {
+var on = s.pace === i;
+return { label: p.label, hint: p.hint, pressed: on ? 'true' : 'false',
+shadow: on ? '3px 3px 6px #C3CDC5, -3px -3px 6px #FFFFFF' : 'none',
+color: on ? accent : '#56645B',
+pick: function () { self.setState({ pace: i }); } };
+}),
+acts: acts.map(function (a, i) {
+var on = s.act === i;
+return { label: a.label, hint: a.hint, pressed: on ? 'true' : 'false',
+shadow: on ? INSET : '4px 4px 8px #C3CDC5, -4px -4px 8px #FFFFFF',
+color: on ? accent : '#1D2A22',
+pick: function () { self.setState({ act: i }); } };
+})
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Escanear carta</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;family=Fraunces:ital,wght@1,500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#E7EDE8;color:#1D2A22}
+a{color:#2F7D4F;text-decoration:none}a:hover{color:#24613D}
+button{font-family:inherit;border:none;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #E7EDE8; font-family: 'DM Sans', system-ui, sans-serif; color: #1D2A22; display: flex; flex-direction: column">
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 28px 24px 10px 24px; flex-shrink: 0">
+<a href="QueCeno.dc.html" aria-label="Volver" style="width: 48px; height: 48px; border-radius: 50%; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+</a>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 1px">
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 19px">Carta del restaurante</div>
+<div style="font-size: 12px; color: #56645B">Te quedan 760 kcal · P 58 g</div>
+</div>
+<div style="width: 48px; height: 48px"></div>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 8px 24px 24px 24px">
+
+<div style="flex-shrink: 0; border-radius: 26px; padding: 8px; box-shadow: inset 5px 5px 10px #C3CDC5, inset -5px -5px 10px #FFFFFF">
+<div style="border-radius: 20px; background: #26302A; padding: 14px; position: relative">
+<div style="border-radius: 6px; background: #F6F1E7; padding: 14px 16px; transform: rotate(-1.5deg); box-shadow: 0 6px 16px rgba(0,0,0,0.35); display: flex; flex-direction: column; gap: 7px; color: #3A2F25">
+<div style="font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 18px; text-align: center">Platos principales</div>
+<sc-for list="{{menu}}" as="m" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 12px; padding: 2px 4px; border-radius: 6px; outline: {{m.outline}}">
+<span style="flex-grow: 1">{{m.name}}</span>
+<span style="font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 6px; background: {{m.badgeBg}}; color: #FFFFFF">{{m.badge}}</span>
+</div>
+</sc-for>
+</div>
+<div style="position: absolute; left: 22px; right: 22px; top: 50%; height: 2px; background: #9FD8AE; box-shadow: 0 0 12px #9FD8AE; opacity: 0.8"></div>
+</div>
+</div>
+
+<div style="flex-shrink: 0; border-radius: 18px; box-shadow: inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF; padding: 5px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{views}}" as="v" hint-placeholder-count="2">
+<button onClick="{{v.pick}}" aria-pressed="{{v.pressed}}" style="height: 40px; border-radius: 14px; background: #E7EDE8; box-shadow: {{v.shadow}}; font-size: 13px; font-weight: 600; color: {{v.color}}">{{v.label}}</button>
+</sc-for>
+</div>
+
+<sc-for list="{{dishes}}" as="d" hint-placeholder-count="4">
+<button onClick="{{d.pick}}" aria-pressed="{{d.pressed}}" style="flex-shrink: 0; border-radius: 20px; background: #E7EDE8; box-shadow: {{d.shadow}}; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; text-align: left; color: #1D2A22">
+<span style="display: flex; align-items: center; gap: 10px; width: 100%">
+<span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 600">{{d.name}}</span>
+<span style="font-size: 12px; color: #56645B">≈ {{d.kcal}} kcal · P {{d.p}} · C {{d.c}} · G {{d.f}}</span>
+</span>
+<span style="font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 8px; background: {{d.badgeBg}}; color: #FFFFFF; white-space: nowrap">{{d.badge}}</span>
+</span>
+<span style="font-size: 12px; color: #3F4C44; line-height: 1.4">{{d.tip}}</span>
+</button>
+</sc-for>
+<div style="flex-shrink: 0; font-size: 12px; color: #56645B; line-height: 1.45">Valores estimados a partir de recetas típicas; las porciones de restaurante varían.</div>
+</div>
+
+<div style="display: flex; flex-shrink: 0; padding: 14px 24px 22px 24px; background: #E7EDE8; box-shadow: 0 -6px 14px rgba(195,205,197,0.55)">
+<a href="Diario.dc.html" style="flex-grow: 1; height: 56px; border-radius: 18px; background: {{accent}}; box-shadow: 5px 5px 12px #B7C2BA, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #FFFFFF">{{cta}}</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2F7D4F","options":["#2F7D4F","#1F7A72","#4C7A34","#3E6FB0"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { view: 0, sel: 0 }; }
+renderVals() {
+var self = this, s = this.state;
+var accent = this.props.accent ?? '#2F7D4F';
+var GOOD = accent, MID = '#946A12', BAD = '#B4432A';
+var ALL = [
+{ name: 'Salmón a la plancha con verduras', kcal: 520, p: 38, c: 18, f: 32, fit: 2, tip: 'La mejor opción para hoy: mucha proteína y te sobran 240 kcal.' },
+{ name: 'Bowl de quinoa y pollo', kcal: 610, p: 42, c: 62, f: 18, fit: 2, tip: 'Muy completo. Pide el aliño aparte para ahorrar unas 80 kcal.' },
+{ name: 'Ensalada César con pollo', kcal: 560, p: 34, c: 20, f: 38, fit: 1, tip: 'La salsa suma mucho: pídela aparte y usa la mitad (−150 kcal).' },
+{ name: 'Tacos de pescado (3)', kcal: 690, p: 30, c: 70, f: 30, fit: 1, tip: 'Encaja justo; comparte uno o pide guarnición de ensalada.' },
+{ name: 'Pasta carbonara', kcal: 980, p: 32, c: 95, f: 52, fit: 0, tip: 'Te pasarías 220 kcal. Media ración sí encajaría.' },
+{ name: 'Hamburguesa con papas', kcal: 1150, p: 45, c: 98, f: 62, fit: 0, tip: 'Se pasa bastante. Cambia las papas por ensalada (−380 kcal).' }
+];
+var BADGE = ['Se pasa', 'Con ajustes', 'Encaja'];
+var COL = [BAD, MID, GOOD];
+var list = s.view === 0 ? ALL.filter(function (d) { return d.fit > 0; }) : ALL;
+var sel = Math.min(s.sel, list.length - 1);
+var chosen = list[sel];
+return {
+accent: accent,
+menu: ALL.map(function (d) {
+return { name: d.name, badge: BADGE[d.fit], badgeBg: COL[d.fit], outline: d === chosen ? '2px solid ' + accent : 'none' };
+}),
+views: ['Solo lo que encaja', 'Toda la carta'].map(function (l, i) {
+var on = s.view === i;
+return { label: l, pressed: on ? 'true' : 'false', shadow: on ? '3px 3px 6px #C3CDC5, -3px -3px 6px #FFFFFF' : 'none', color: on ? accent : '#56645B',
+pick: function () { self.setState({ view: i, sel: 0 }); } };
+}),
+dishes: list.map(function (d, i) {
+var on = i === sel;
+return Object.assign({}, d, { badge: BADGE[d.fit], badgeBg: COL[d.fit], pressed: on ? 'true' : 'false',
+shadow: on ? 'inset 5px 5px 10px #C3CDC5, inset -5px -5px 10px #FFFFFF' : '5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF',
+pick: function () { self.setState({ sel: i }); } });
+}),
+cta: 'Pedir y registrar · ' + chosen.kcal + ' kcal'
+};
+}
+}
+</script>
+</body>
+</html>

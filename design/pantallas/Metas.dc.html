@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Metas diarias</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#E7EDE8;color:#1D2A22}
+a{color:#2F7D4F;text-decoration:none}a:hover{color:#24613D}
+button{font-family:inherit;border:none;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #E7EDE8; font-family: 'DM Sans', system-ui, sans-serif; color: #1D2A22; display: flex; flex-direction: column">
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 28px 24px 12px 24px; flex-shrink: 0">
+<a href="Perfil.dc.html" aria-label="Volver al perfil" style="width: 48px; height: 48px; border-radius: 50%; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+</a>
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 19px">Metas diarias</div>
+<div style="width: 48px; height: 48px"></div>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; padding: 10px 24px 24px 24px">
+
+<div style="border-radius: 26px; background: #E7EDE8; box-shadow: 8px 8px 16px #C3CDC5, -8px -8px 16px #FFFFFF; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="font-size: 13px; color: #56645B">Calorías al día</div>
+<div style="display: flex; align-items: center; gap: 18px">
+<button aria-label="Restar 50 kcal" onClick="{{kLess}}" style="width: 52px; height: 52px; border-radius: 50%; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"></path></svg>
+</button>
+<div style="width: 150px; height: 88px; border-radius: 22px; box-shadow: inset 5px 5px 10px #C3CDC5, inset -5px -5px 10px #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<div style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 34px; line-height: 1; color: {{accent}}">{{kcalTxt}}</div>
+<div style="font-size: 12px; color: #56645B; margin-top: 4px">kcal</div>
+</div>
+<button aria-label="Sumar 50 kcal" onClick="{{kMore}}" style="width: 52px; height: 52px; border-radius: 50%; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; color: {{accent}}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+</button>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 17px">Macronutrientes</div>
+<sc-for list="{{macros}}" as="m" hint-placeholder-count="3">
+<div style="border-radius: 20px; background: #E7EDE8; box-shadow: 6px 6px 12px #C3CDC5, -6px -6px 12px #FFFFFF; padding: 12px 12px 12px 16px; display: flex; align-items: center; gap: 12px">
+<span style="width: 12px; height: 12px; border-radius: 50%; background: {{m.color}}; flex-shrink: 0"></span>
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px">
+<div style="font-size: 15px; font-weight: 600">{{m.label}}</div>
+<div style="font-size: 12px; color: #56645B">{{m.kcal}} kcal · {{m.pct}}% del total</div>
+</div>
+<div style="display: flex; align-items: center; gap: 4px; border-radius: 14px; padding: 3px; box-shadow: inset 2px 2px 5px #C3CDC5, inset -2px -2px 5px #FFFFFF">
+<button aria-label="Restar 5 gramos" onClick="{{m.less}}" style="width: 34px; height: 34px; border-radius: 11px; background: #E7EDE8; box-shadow: 2px 2px 4px #C3CDC5, -2px -2px 4px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"></path></svg>
+</button>
+<span style="width: 52px; text-align: center; font-size: 14px; font-weight: 600">{{m.g}} g</span>
+<button aria-label="Sumar 5 gramos" onClick="{{m.more}}" style="width: 34px; height: 34px; border-radius: 11px; background: #E7EDE8; box-shadow: 2px 2px 4px #C3CDC5, -2px -2px 4px #FFFFFF; display: flex; align-items: center; justify-content: center; color: {{accent}}">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+</button>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div style="border-radius: 22px; box-shadow: inset 5px 5px 10px #C3CDC5, inset -5px -5px 10px #FFFFFF; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="height: 12px; border-radius: 12px; display: flex; gap: 3px; overflow: hidden">
+<div style="height: 100%; border-radius: 12px; background: #D9674A; width: {{pW}}"></div>
+<div style="height: 100%; border-radius: 12px; background: #E4A53A; width: {{cW}}"></div>
+<div style="height: 100%; border-radius: 12px; background: #4F7FC4; width: {{fW}}"></div>
+</div>
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 28px; height: 28px; border-radius: 50%; background: {{statusBg}}; display: flex; align-items: center; justify-content: center; color: #FFFFFF; flex-shrink: 0">
+<sc-if value="{{ok}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
+<sc-if value="{{notOk}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 7v6M12 17v.5"></path></svg></sc-if>
+</span>
+<div style="font-size: 13px; line-height: 1.4">Tus macros suman <b>{{sumTxt}} kcal</b>. {{statusTxt}}</div>
+</div>
+</div>
+</div>
+
+<div style="display: flex; gap: 12px; flex-shrink: 0; padding: 14px 24px 22px 24px; background: #E7EDE8; box-shadow: 0 -6px 14px rgba(195,205,197,0.55)">
+<button onClick="{{reset}}" style="flex-grow: 1; height: 56px; border-radius: 18px; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; font-size: 15px; font-weight: 600; color: #1D2A22">Restablecer</button>
+<a href="Perfil.dc.html" style="flex-grow: 2; height: 56px; border-radius: 18px; background: {{accent}}; box-shadow: 5px 5px 12px #B7C2BA, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #FFFFFF">Guardar metas</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2F7D4F","options":["#2F7D4F","#1F7A72","#4C7A34","#3E6FB0"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { kcal: 2000, g: [140, 220, 65] }; }
+renderVals() {
+var self = this;
+var s = this.state;
+var fmt = function (n) { return n.toLocaleString('en-US'); };
+var defs = [
+{ label: 'Proteína', color: '#D9674A', k: 4 },
+{ label: 'Carbohidratos', color: '#E4A53A', k: 4 },
+{ label: 'Grasas', color: '#4F7FC4', k: 9 }
+];
+var kc = defs.map(function (d, i) { return s.g[i] * d.k; });
+var sum = kc[0] + kc[1] + kc[2];
+var diff = sum - s.kcal;
+var ok = Math.abs(diff) <= 50;
+var w = function (v) { return (v / (sum || 1) * 100).toFixed(1) + '%'; };
+return {
+accent: this.props.accent ?? '#2F7D4F',
+kcalTxt: fmt(s.kcal),
+kLess: function () { self.setState({ kcal: Math.max(1200, s.kcal - 50) }); },
+kMore: function () { self.setState({ kcal: s.kcal + 50 }); },
+macros: defs.map(function (d, i) {
+function set(delta) { var n = s.g.slice(); n[i] = Math.max(0, n[i] + delta); self.setState({ g: n }); }
+return { label: d.label, color: d.color, g: s.g[i], kcal: fmt(kc[i]), pct: Math.round(kc[i] / (sum || 1) * 100),
+less: function () { set(-5); }, more: function () { set(5); } };
+}),
+pW: w(kc[0]), cW: w(kc[1]), fW: w(kc[2]),
+sumTxt: fmt(sum),
+ok: ok, notOk: !ok,
+statusBg: ok ? '#2F7D4F' : '#C0662A',
+statusTxt: ok ? 'Coinciden con tu meta de calorías.' : (diff > 0 ? 'Son ' + fmt(diff) + ' kcal más que tu meta.' : 'Faltan ' + fmt(-diff) + ' kcal para tu meta.'),
+reset: function () { self.setState({ kcal: 2000, g: [140, 220, 65] }); }
+};
+}
+}
+</script>
+</body>
+</html>

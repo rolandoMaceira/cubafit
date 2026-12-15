@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Escaneos recientes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#E7EDE8;color:#1D2A22}
+a{color:#2F7D4F;text-decoration:none}a:hover{color:#24613D}
+button{font-family:inherit;border:none;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #E7EDE8; font-family: 'DM Sans', system-ui, sans-serif; color: #1D2A22; display: flex; flex-direction: column">
+
+<div style="display: flex; flex-direction: column; gap: 16px; padding: 28px 24px 10px 24px; flex-shrink: 0">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<a href="Scanner.dc.html" aria-label="Volver al escáner" style="width: 48px; height: 48px; border-radius: 50%; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+</a>
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 19px">Escaneos recientes</div>
+<div style="width: 48px; height: 48px"></div>
+</div>
+<div style="border-radius: 18px; padding: 5px; box-shadow: inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="height: 40px; border-radius: 14px; background: #E7EDE8; box-shadow: {{t.shadow}}; font-size: 14px; font-weight: 600; color: {{t.color}}">{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 8px 24px 24px 24px">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+<div style="font-size: 13px; font-weight: 600; color: #56645B; padding-top: 6px">{{g.title}}</div>
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="2">
+<a href="{{it.href}}" style="border-radius: 20px; background: #E7EDE8; box-shadow: 6px 6px 12px #C3CDC5, -6px -6px 12px #FFFFFF; padding: 10px 14px 10px 10px; display: flex; align-items: center; gap: 12px; color: #1D2A22">
+<span style="width: 60px; height: 60px; border-radius: 16px; overflow: hidden; box-shadow: inset 3px 3px 6px #C3CDC5, inset -3px -3px 6px #FFFFFF; display: flex; align-items: center; justify-content: center; color: {{it.color}}; flex-shrink: 0">
+<sc-if value="{{it.photo}}" hint-placeholder-val="{{ false }}"><img src="{{it.img}}" alt="" style="width: 60px; height: 60px; object-fit: cover; display: block; background: #FFFFFF"></sc-if>
+<sc-if value="{{it.noPhoto}}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{it.icon}}"></path></svg></sc-if>
+</span>
+<span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 15px; font-weight: 600">{{it.name}}</span>
+<span style="font-size: 12px; color: #56645B">{{it.meta}}</span>
+<span style="align-self: flex-start; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 8px; box-shadow: inset 2px 2px 3px #C3CDC5, inset -2px -2px 3px #FFFFFF; color: #3F4C44">{{it.kind}}</span>
+</span>
+<span style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 15px; white-space: nowrap">{{it.kcal}} kcal</span>
+</a>
+</sc-for>
+</sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<div style="border-radius: 22px; box-shadow: inset 5px 5px 10px #C3CDC5, inset -5px -5px 10px #FFFFFF; padding: 24px; text-align: center; font-size: 14px; color: #56645B">Aún no has escaneado nada de este tipo.</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2F7D4F","options":["#2F7D4F","#1F7A72","#4C7A34","#3E6FB0"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { tab: 0 }; }
+renderVals() {
+var self = this, s = this.state;
+var accent = this.props.accent ?? '#2F7D4F';
+var PLATE = 'M3 12h18a9 9 0 0 1-18 0Z';
+var CODE = 'M4 6v12M8 6v12M12 6v12M15 6v12M20 6v12';
+var DATA = [
+{ g: 'Hoy', name: 'Plato con pollo y verduras', meta: '5 ingredientes · 525 g · 13:10', kind: 'Plato', type: 1, kcal: 446, href: 'Plato.dc.html', img: '../imagenes/plato.jpg' },
+{ g: 'Hoy', name: 'Manzana roja', meta: '182 g · 10:45', kind: 'Alimento', type: 1, kcal: 95, href: 'Detalle.dc.html', img: '../imagenes/manzana.jpg', icon: 'M12 7c-1.5-2-5-2-6 1.5S7 20 12 18c5 2 7-6 6-9.5S13.5 5 12 7ZM12 7c0-2 1-3 2.5-3.5', color: '#D9674A' },
+{ g: 'Ayer', name: 'Yogur griego natural', meta: 'Código de barras · 170 g', kind: 'Código', type: 2, kcal: 100, href: 'Detalle.dc.html', img: '../imagenes/yogur.jpg', icon: CODE, color: '#4F7FC4' },
+{ g: 'Ayer', name: 'Avena con plátano', meta: '2 ingredientes · 180 g', kind: 'Plato', type: 1, kcal: 340, href: 'Plato.dc.html', img: '../imagenes/avena.jpg', icon: PLATE, color: accent },
+{ g: 'Ayer', name: 'Barrita de proteína', meta: 'Código de barras · 45 g', kind: 'Código', type: 2, kcal: 190, href: 'Detalle.dc.html', img: '../imagenes/barrita.jpg', icon: CODE, color: '#4F7FC4' }
+];
+var list = DATA.filter(function (d) { return s.tab === 0 || (s.tab === 1 ? d.type === 1 : d.type === 2); });
+return {
+accent: accent,
+tabs: ['Todos', 'Cámara', 'Código'].map(function (label, i) {
+var on = s.tab === i;
+return { label: label, pressed: on ? 'true' : 'false',
+shadow: on ? '3px 3px 6px #C3CDC5, -3px -3px 6px #FFFFFF' : 'none',
+color: on ? accent : '#56645B',
+pick: function () { self.setState({ tab: i }); } };
+}),
+groups: ['Hoy', 'Ayer'].map(function (t) {
+return { title: t, items: list.filter(function (d) { return d.g === t; }).map(function (d) {
+return Object.assign({}, d, { photo: !!d.img, noPhoto: !d.img, img: d.img || '', icon: d.icon || '', color: d.color || accent });
+}) };
+}).filter(function (g) { return g.items.length; }),
+empty: list.length === 0
+};
+}
+}
+</script>
+</body>
+</html>

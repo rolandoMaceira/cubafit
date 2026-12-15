@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Recuperar contraseña</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#E7EDE8;color:#1D2A22}
+a{color:#2F7D4F;text-decoration:none}a:hover{color:#24613D}
+button{font-family:inherit;border:none;cursor:pointer}
+input::placeholder{color:#6B786F}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #E7EDE8; font-family: 'DM Sans', system-ui, sans-serif; color: #1D2A22; display: flex; flex-direction: column; gap: 22px; padding: 28px 24px 32px 24px">
+
+<a href="IniciarSesion.dc.html" aria-label="Volver a iniciar sesión" style="width: 48px; height: 48px; border-radius: 50%; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22; flex-shrink: 0">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+</a>
+
+<div style="align-self: center; width: 150px; height: 150px; border-radius: 50%; background: #E7EDE8; box-shadow: 10px 10px 20px #C3CDC5, -10px -10px 20px #FFFFFF; display: flex; align-items: center; justify-content: center; margin-top: 12px">
+<div style="width: 110px; height: 110px; border-radius: 50%; box-shadow: inset 6px 6px 12px #C3CDC5, inset -6px -6px 12px #FFFFFF; display: flex; align-items: center; justify-content: center; color: {{accent}}">
+<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></sc-if>
+</div>
+</div>
+
+<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 8px; text-align: center">
+<div style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 26px">¿Olvidaste tu contraseña?</div>
+<div style="font-size: 15px; color: #56645B; line-height: 1.45">Escribe tu correo y te enviaremos un enlace para crear una nueva.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="rc-correo" style="font-size: 14px; font-weight: 600">Correo electrónico</label>
+<input id="rc-correo" type="email" autocomplete="email" value="{{email}}" onChange="{{onEmail}}" placeholder="tu@correo.com" style="height: 52px; border-radius: 16px; border: none; background: #E7EDE8; box-shadow: inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF; padding: 0 16px; font-family: inherit; font-size: 15px; color: #1D2A22; outline: none">
+</div>
+<button onClick="{{send}}" style="height: 58px; border-radius: 20px; background: {{accent}}; box-shadow: 6px 6px 14px #B7C2BA, -6px -6px 12px #FFFFFF; font-size: 16px; font-weight: 600; color: #FFFFFF">Enviar enlace</button>
+</div>
+</sc-if>
+
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 8px; text-align: center">
+<div style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 26px">Revisa tu correo</div>
+<div style="font-size: 15px; color: #56645B; line-height: 1.45">Si hay una cuenta con <b style="color: #1D2A22">{{shownEmail}}</b>, recibirás un enlace en unos minutos.</div>
+</div>
+<a href="IniciarSesion.dc.html" style="height: 58px; border-radius: 20px; background: {{accent}}; box-shadow: 6px 6px 14px #B7C2BA, -6px -6px 12px #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; color: #FFFFFF">Volver a iniciar sesión</a>
+<button onClick="{{resend}}" style="height: 52px; border-radius: 18px; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; font-size: 15px; font-weight: 600; color: #1D2A22">{{resendTxt}}</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2F7D4F","options":["#2F7D4F","#1F7A72","#4C7A34","#3E6FB0"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { email: '', sent: false, resent: false }; }
+renderVals() {
+var self = this, s = this.state;
+return {
+accent: this.props.accent ?? '#2F7D4F',
+email: s.email,
+onEmail: function (e) { self.setState({ email: e.target.value }); },
+sent: s.sent, notSent: !s.sent,
+shownEmail: s.email.trim() || 'tu correo',
+send: function () { self.setState({ sent: true }); },
+resend: function () { self.setState({ resent: true }); },
+resendTxt: s.resent ? 'Enlace reenviado' : 'Reenviar enlace'
+};
+}
+}
+</script>
+</body>
+</html>

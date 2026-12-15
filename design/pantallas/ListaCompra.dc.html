@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Lista de la compra</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#E7EDE8;color:#1D2A22}
+a{color:#2F7D4F;text-decoration:none}a:hover{color:#24613D}
+button{font-family:inherit;border:none;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #E7EDE8; font-family: 'DM Sans', system-ui, sans-serif; color: #1D2A22; display: flex; flex-direction: column">
+
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 28px 24px 10px 24px; flex-shrink: 0">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<a href="Coach.dc.html" aria-label="Volver" style="width: 48px; height: 48px; border-radius: 50%; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+</a>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 1px">
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 19px">Lista de la compra</div>
+<div style="font-size: 12px; color: #56645B">28 sep – 4 oct</div>
+</div>
+<button aria-label="Compartir lista" style="width: 48px; height: 48px; border-radius: 50%; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; color: {{accent}}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"></path></svg>
+</button>
+</div>
+<div style="border-radius: 18px; box-shadow: inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; font-size: 13px"><span style="color: #56645B">Basada en 7 desayunos y 5 cenas planificadas</span><b>{{doneTxt}}</b></div>
+<div style="height: 8px; border-radius: 8px; background: #D5DDD7; overflow: hidden"><div style="height: 100%; width: {{doneW}}; border-radius: 8px; background: {{accent}}"></div></div>
+</div>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 6px 24px 24px 24px">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<div style="flex-shrink: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 16px">{{g.title}}</div><div style="font-size: 12px; color: #56645B">{{g.count}}</div></div>
+<div style="border-radius: 20px; background: #E7EDE8; box-shadow: 6px 6px 12px #C3CDC5, -6px -6px 12px #FFFFFF; padding: 2px 14px; display: flex; flex-direction: column">
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="4">
+<button onClick="{{it.toggle}}" role="checkbox" aria-checked="{{it.checked}}" style="display: flex; align-items: center; gap: 12px; padding: 11px 0; background: transparent; text-align: left; border-bottom: {{it.border}}; color: #1D2A22; opacity: {{it.op}}">
+<span style="width: 24px; height: 24px; border-radius: 8px; background: {{it.boxBg}}; box-shadow: {{it.boxShadow}}; display: flex; align-items: center; justify-content: center; color: #FFFFFF; flex-shrink: 0; font-size: 13px; font-weight: 700">{{it.mark}}</span>
+<span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 14px; font-weight: 600; text-decoration: {{it.deco}}">{{it.name}}</span><span style="font-size: 12px; color: #56645B">{{it.use}}</span></span>
+<span style="font-size: 13px; color: #3F4C44; white-space: nowrap">{{it.qty}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+<div style="flex-shrink: 0; font-size: 12px; color: #56645B; line-height: 1.45">No incluimos lo que ya tienes en casa (aceite de oliva, sal y especias). Puedes marcarlo en tu despensa.</div>
+</div>
+
+<div style="display: flex; gap: 12px; flex-shrink: 0; padding: 14px 24px 22px 24px; background: #E7EDE8; box-shadow: 0 -6px 14px rgba(195,205,197,0.55)">
+<a href="Buscar.dc.html" style="flex-grow: 1; height: 56px; border-radius: 18px; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 15px; font-weight: 600; color: #1D2A22">+ Añadir artículo</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2F7D4F","options":["#2F7D4F","#1F7A72","#4C7A34","#3E6FB0"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { got: ['huevos', 'platanos', 'avena'] }; }
+renderVals() {
+var self = this, s = this.state;
+var accent = this.props.accent ?? '#2F7D4F';
+var DATA = [
+{ title: 'Proteínas', items: [
+{ id: 'pollo', name: 'Pechuga de pollo', qty: '900 g', use: '3 cenas' },
+{ id: 'salmon', name: 'Salmón', qty: '2 filetes', use: '2 cenas' },
+{ id: 'huevos', name: 'Huevos', qty: '12 u.', use: 'Desayunos y cenas' },
+{ id: 'yogur', name: 'Yogur griego natural', qty: '4 × 170 g', use: 'Snacks' }
+] },
+{ title: 'Frutas y verduras', items: [
+{ id: 'brocoli', name: 'Brócoli', qty: '2 u.', use: 'Cenas' },
+{ id: 'tomates', name: 'Tomates cherry', qty: '500 g', use: 'Cenas' },
+{ id: 'espinacas', name: 'Espinacas', qty: '200 g', use: 'Cenas' },
+{ id: 'platanos', name: 'Plátanos', qty: '6 u.', use: 'Desayunos' },
+{ id: 'manzanas', name: 'Manzanas', qty: '4 u.', use: 'Snacks' },
+{ id: 'zanahoria', name: 'Zanahorias', qty: '1 kg', use: 'Lentejas con verduras' }
+] },
+{ title: 'Despensa', items: [
+{ id: 'arroz', name: 'Arroz integral', qty: '1 kg', use: 'Cenas' },
+{ id: 'avena', name: 'Avena en hojuelas', qty: '500 g', use: 'Desayunos' },
+{ id: 'lentejas', name: 'Lentejas pardinas', qty: '500 g', use: 'Lentejas con verduras' },
+{ id: 'almendras', name: 'Almendras', qty: '200 g', use: 'Snacks' }
+] }
+];
+var total = 0, got = 0;
+var groups = DATA.map(function (g) {
+var n = 0;
+var items = g.items.map(function (it, i) {
+var on = s.got.indexOf(it.id) !== -1; total++; if (on) { got++; n++; }
+return { name: it.name, qty: it.qty, use: it.use, checked: on ? 'true' : 'false', mark: on ? '✓' : '',
+boxBg: on ? accent : '#E7EDE8', boxShadow: on ? 'none' : 'inset 2px 2px 4px #C3CDC5, inset -2px -2px 4px #FFFFFF',
+deco: on ? 'line-through' : 'none', op: on ? '0.6' : '1',
+border: i < g.items.length - 1 ? '1px solid #D5DDD7' : 'none',
+toggle: function () { var a = s.got.slice(), k = a.indexOf(it.id); if (k === -1) a.push(it.id); else a.splice(k, 1); self.setState({ got: a }); } };
+});
+return { title: g.title, count: n + ' de ' + g.items.length, items: items };
+});
+return {
+accent: accent,
+groups: groups,
+doneTxt: got + ' de ' + total,
+doneW: Math.round(got / total * 100) + '%'
+};
+}
+}
+</script>
+</body>
+</html>

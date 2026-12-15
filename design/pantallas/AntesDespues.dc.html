@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Antes y después</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#E7EDE8;color:#1D2A22}
+a{color:#2F7D4F;text-decoration:none}a:hover{color:#24613D}
+button{font-family:inherit;border:none;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #E7EDE8; font-family: 'DM Sans', system-ui, sans-serif; color: #1D2A22; display: flex; flex-direction: column">
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 28px 24px 10px 24px; flex-shrink: 0">
+<a href="Plato.dc.html" aria-label="Volver al plato" style="width: 48px; height: 48px; border-radius: 50%; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+</a>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 1px">
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 19px">Antes y después</div>
+<div style="font-size: 12px; color: #56645B">Descontamos lo que sobró</div>
+</div>
+<div style="width: 48px; height: 48px"></div>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 8px 24px 24px 24px">
+
+<div style="flex-shrink: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="border-radius: 22px; padding: 6px; box-shadow: inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF">
+<div style="height: 150px; border-radius: 17px; overflow: hidden; background: #26302A"><img src="../imagenes/plato.jpg" alt="Plato al servir" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; padding: 0 4px"><b>Antes</b><span style="color: #56645B">13:10</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="border-radius: 22px; padding: 6px; box-shadow: inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF">
+<div style="height: 150px; border-radius: 17px; overflow: hidden; background: #26302A; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #A9B8AE">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3Z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
+<span style="font-size: 11px; text-align: center; padding: 0 8px">[Foto del plato al terminar]</span>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; padding: 0 4px"><b>Después</b><span style="color: #56645B">13:35</span></div>
+</div>
+</div>
+
+<div style="flex-shrink: 0; border-radius: 24px; background: #E7EDE8; box-shadow: 8px 8px 16px #C3CDC5, -8px -8px 16px #FFFFFF; padding: 16px 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center">
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 12px; color: #56645B">Servido</div><div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 19px">{{served}}</div><div style="font-size: 11px; color: #56645B">kcal</div></div>
+<div style="display: flex; flex-direction: column; gap: 2px; border-left: 1px solid #D5DDD7; border-right: 1px solid #D5DDD7"><div style="font-size: 12px; color: #56645B">Comido</div><div style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 22px; color: {{accent}}">{{eaten}}</div><div style="font-size: 11px; color: #56645B">kcal</div></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 12px; color: #56645B">Sobró</div><div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 19px; color: #B4432A">−{{left}}</div><div style="font-size: 11px; color: #56645B">kcal · {{leftG}} g</div></div>
+</div>
+
+<div style="flex-shrink: 0; display: flex; justify-content: space-between; align-items: baseline">
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 17px">¿Cuánto comiste?</div>
+<div style="font-size: 12px; color: #56645B">Ajusta si hace falta</div>
+</div>
+
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+<div style="flex-shrink: 0; border-radius: 18px; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; padding: 10px 10px 10px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 10px">
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px">
+<div style="font-size: 14px; font-weight: 600">{{r.name}}</div>
+<div style="font-size: 12px; color: #56645B">{{r.eatenG}} de {{r.g}} g · {{r.kcal}} kcal</div>
+</div>
+<div style="display: flex; align-items: center; gap: 4px; border-radius: 14px; padding: 3px; box-shadow: inset 2px 2px 5px #C3CDC5, inset -2px -2px 5px #FFFFFF">
+<button aria-label="Comí menos" onClick="{{r.less}}" style="width: 30px; height: 30px; border-radius: 10px; background: #E7EDE8; box-shadow: 2px 2px 4px #C3CDC5, -2px -2px 4px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"></path></svg></button>
+<span style="width: 44px; text-align: center; font-size: 13px; font-weight: 700">{{r.pct}}%</span>
+<button aria-label="Comí más" onClick="{{r.more}}" style="width: 30px; height: 30px; border-radius: 10px; background: #E7EDE8; box-shadow: 2px 2px 4px #C3CDC5, -2px -2px 4px #FFFFFF; display: flex; align-items: center; justify-content: center; color: {{accent}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
+</div>
+</div>
+<div style="height: 6px; border-radius: 6px; box-shadow: inset 2px 2px 3px #C3CDC5, inset -2px -2px 3px #FFFFFF; overflow: hidden"><div style="height: 100%; width: {{r.w}}; border-radius: 6px; background: {{accent}}"></div></div>
+</div>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-shrink: 0; padding: 14px 24px 22px 24px; background: #E7EDE8; box-shadow: 0 -6px 14px rgba(195,205,197,0.55)">
+<a href="Diario.dc.html" style="flex-grow: 1; height: 56px; border-radius: 18px; background: {{accent}}; box-shadow: 5px 5px 12px #B7C2BA, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #FFFFFF">Guardar lo que comí · {{eaten}} kcal</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2F7D4F","options":["#2F7D4F","#1F7A72","#4C7A34","#3E6FB0"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { pct: [85, 100, 50, 40, 100] }; }
+renderVals() {
+var self = this, P = this.state.pct;
+var BASE = [
+{ name: 'Pechuga de pollo', g: 150, kcal: 248 },
+{ name: 'Huevo cocido', g: 75, kcal: 116 },
+{ name: 'Tomates cherry', g: 100, kcal: 18 },
+{ name: 'Brócoli al vapor', g: 120, kcal: 42 },
+{ name: 'Champiñones salteados', g: 80, kcal: 22 }
+];
+var served = 0, eaten = 0, gLeft = 0;
+var rows = BASE.map(function (b, i) {
+var p = P[i]; served += b.kcal; eaten += b.kcal * p / 100; gLeft += b.g * (100 - p) / 100;
+function set(d) { var n = P.slice(); n[i] = Math.max(0, Math.min(100, p + d)); self.setState({ pct: n }); }
+return { name: b.name, g: b.g, eatenG: Math.round(b.g * p / 100), kcal: Math.round(b.kcal * p / 100), pct: p, w: p + '%',
+less: function () { set(-10); }, more: function () { set(10); } };
+});
+return {
+accent: this.props.accent ?? '#2F7D4F',
+rows: rows,
+served: served, eaten: Math.round(eaten), left: served - Math.round(eaten), leftG: Math.round(gLeft)
+};
+}
+}
+</script>
+</body>
+</html>

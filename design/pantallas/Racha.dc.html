@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tu racha</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#E7EDE8;color:#1D2A22}
+a{color:#2F7D4F;text-decoration:none}a:hover{color:#24613D}
+button{font-family:inherit;border:none;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #E7EDE8; font-family: 'DM Sans', system-ui, sans-serif; color: #1D2A22; display: flex; flex-direction: column">
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 28px 24px 10px 24px; flex-shrink: 0">
+<a href="Progreso.dc.html" aria-label="Volver a progreso" style="width: 48px; height: 48px; border-radius: 50%; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+</a>
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 19px">Tu racha</div>
+<div style="width: 48px; height: 48px"></div>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; padding: 8px 24px 28px 24px">
+
+<div style="flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<div style="width: 170px; height: 170px; border-radius: 50%; background: #E7EDE8; box-shadow: 10px 10px 20px #C3CDC5, -10px -10px 20px #FFFFFF; display: flex; align-items: center; justify-content: center">
+<div style="width: 130px; height: 130px; border-radius: 50%; box-shadow: inset 6px 6px 12px #C3CDC5, inset -6px -6px 12px #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="#E4A53A" stroke="#C98A1E" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-4-1-6 1-9.5Z"></path></svg>
+<div style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 38px; line-height: 1.05">12</div>
+<div style="font-size: 12px; color: #56645B">días seguidos</div>
+</div>
+</div>
+<div style="font-size: 14px; color: #3F4C44; text-align: center; max-width: 290px; line-height: 1.45">Un día malo no borra tu esfuerzo: los comodines protegen tu racha.</div>
+</div>
+
+<div style="flex-shrink: 0; border-radius: 22px; background: #E7EDE8; box-shadow: 6px 6px 12px #C3CDC5, -6px -6px 12px #FFFFFF; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<div style="font-size: 15px; font-weight: 600">Últimos 14 días</div>
+<div style="font-size: 12px; color: #56645B">12 – 25 sep</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="14">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+<span style="width: 36px; height: 36px; border-radius: 12px; background: {{d.bg}}; box-shadow: {{d.shadow}}; display: flex; align-items: center; justify-content: center; color: {{d.fg}}">
+<sc-if value="{{d.isOk}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
+<sc-if value="{{d.isShield}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6Z"></path></svg></sc-if>
+<sc-if value="{{d.isToday}}" hint-placeholder-val="{{ false }}"><span style="width: 10px; height: 10px; border-radius: 50%; background: #8DC39F"></span></sc-if>
+</span>
+<span style="font-size: 11px; color: #56645B">{{d.n}}</span>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 12px; color: #56645B">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: {{accent}}"></span>Registrado</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #4F7FC4"></span>Comodín usado</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #8DC39F"></span>Hoy</span>
+</div>
+</div>
+
+<div style="flex-shrink: 0; border-radius: 22px; background: #E7EDE8; box-shadow: 6px 6px 12px #C3CDC5, -6px -6px 12px #FFFFFF; padding: 16px; display: flex; align-items: center; gap: 14px">
+<div style="display: flex; gap: 8px">
+<sc-for list="{{shields}}" as="sh" hint-placeholder-count="2">
+<span style="width: 44px; height: 44px; border-radius: 14px; background: #E7EDE8; box-shadow: {{sh.shadow}}; display: flex; align-items: center; justify-content: center; color: {{sh.color}}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="{{sh.fill}}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6Z"></path></svg>
+</span>
+</sc-for>
+</div>
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 15px; font-weight: 600">{{shieldTxt}}</div>
+<div style="font-size: 12px; color: #56645B">Se recargan el 1 de cada mes</div>
+</div>
+</div>
+
+<div style="flex-shrink: 0; border-radius: 20px; background: #E7EDE8; box-shadow: 6px 6px 12px #C3CDC5, -6px -6px 12px #FFFFFF; padding: 14px 16px; display: flex; align-items: center; gap: 12px">
+<span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Usar comodín automáticamente</span><span style="font-size: 12px; color: #56645B">Si un día no registras nada</span></span>
+<button role="switch" aria-checked="{{autoP}}" aria-label="Usar comodín automáticamente" onClick="{{toggleAuto}}" style="width: 56px; height: 32px; border-radius: 16px; background: #E7EDE8; box-shadow: inset 3px 3px 6px #C3CDC5, inset -3px -3px 6px #FFFFFF; position: relative; padding: 0; flex-shrink: 0">
+<span style="position: absolute; top: 4px; left: {{knobX}}; width: 24px; height: 24px; border-radius: 50%; background: {{knob}}; box-shadow: 2px 2px 4px #B7C2BA, -1px -1px 3px #FFFFFF"></span>
+</button>
+</div>
+
+<div style="flex-shrink: 0; border-radius: 22px; box-shadow: inset 5px 5px 10px #C3CDC5, inset -5px -5px 10px #FFFFFF; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 600">Próxima insignia: 2 semanas</span><span style="color: #56645B">12 / 14</span></div>
+<div style="height: 10px; border-radius: 10px; background: #D5DDD7; overflow: hidden"><div style="width: 86%; height: 100%; border-radius: 10px; background: #E4A53A"></div></div>
+<div style="font-size: 12px; color: #56645B">Registra hoy y mañana para conseguirla.</div>
+</div>
+
+<a href="Retos.dc.html" style="flex-shrink: 0; height: 52px; border-radius: 18px; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: {{accent}}">Ver retos e insignias ›</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2F7D4F","options":["#2F7D4F","#1F7A72","#4C7A34","#3E6FB0"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { auto: true }; }
+renderVals() {
+var self = this, s = this.state;
+var accent = this.props.accent ?? '#2F7D4F';
+var days = [];
+for (var n = 12; n <= 25; n++) {
+var st = n === 25 ? 'today' : (n === 20 ? 'shield' : 'ok');
+days.push({ n: n, isOk: st === 'ok', isShield: st === 'shield', isToday: st === 'today',
+bg: st === 'ok' ? accent : st === 'shield' ? '#4F7FC4' : '#E7EDE8',
+fg: '#FFFFFF',
+shadow: st === 'today' ? 'inset 3px 3px 6px #C3CDC5, inset -3px -3px 6px #FFFFFF' : '2px 2px 5px #C3CDC5, -2px -2px 5px #FFFFFF' });
+}
+return {
+accent: accent,
+days: days,
+shields: [true, false].map(function (avail) {
+return { shadow: avail ? '4px 4px 8px #C3CDC5, -4px -4px 8px #FFFFFF' : 'inset 3px 3px 6px #C3CDC5, inset -3px -3px 6px #FFFFFF',
+color: avail ? '#4F7FC4' : '#9AA79E', fill: avail ? '#D6E3F5' : 'none' };
+}),
+shieldTxt: '1 de 2 comodines disponibles',
+autoP: s.auto ? 'true' : 'false',
+knobX: s.auto ? '28px' : '4px',
+knob: s.auto ? accent : '#E7EDE8',
+toggleAuto: function () { self.setState({ auto: !s.auto }); }
+};
+}
+}
+</script>
+</body>
+</html>

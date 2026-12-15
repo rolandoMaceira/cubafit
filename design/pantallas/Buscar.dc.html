@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Buscar alimentos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#E7EDE8;color:#1D2A22}
+a{color:#2F7D4F;text-decoration:none}a:hover{color:#24613D}
+button{font-family:inherit;border:none;cursor:pointer}
+input::placeholder{color:#6B786F}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #E7EDE8; font-family: 'DM Sans', system-ui, sans-serif; color: #1D2A22; display: flex; flex-direction: column">
+
+<div style="display: flex; flex-direction: column; gap: 16px; padding: 28px 24px 10px 24px; flex-shrink: 0">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<a href="Diario.dc.html" aria-label="Volver al diario" style="width: 48px; height: 48px; border-radius: 50%; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+</a>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 1px">
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 19px">Añadir a Cena</div>
+<div style="font-size: 12px; color: #56645B">Viernes 25 sep</div>
+</div>
+<a href="Scanner.dc.html" aria-label="Escanear con la cámara" style="width: 48px; height: 48px; border-radius: 50%; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; color: {{accent}}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="3.5"></circle></svg>
+</a>
+</div>
+
+<div style="position: relative">
+<label for="buscar-alimento" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Buscar alimento</label>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#56645B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 18px; top: 17px"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input id="buscar-alimento" type="search" value="{{q}}" onChange="{{onQ}}" placeholder="Busca un alimento o marca" style="width: 100%; box-sizing: border-box; height: 54px; border-radius: 18px; border: none; background: #E7EDE8; box-shadow: inset 5px 5px 10px #C3CDC5, inset -5px -5px 10px #FFFFFF; padding: 0 16px 0 48px; font-family: inherit; font-size: 15px; color: #1D2A22; outline: none">
+</div>
+
+<div style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -24px; padding: 4px 24px 8px 24px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="6">
+<button onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="flex-shrink: 0; height: 38px; padding: 0 16px; border-radius: 13px; background: #E7EDE8; box-shadow: {{c.shadow}}; font-size: 13px; font-weight: 600; color: {{c.color}}">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 6px 24px 24px 24px">
+<div style="flex-shrink: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-bottom: 4px">
+<a href="Receta.dc.html" style="height: 64px; border-radius: 18px; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; gap: 10px; padding: 0 12px; color: #1D2A22"><span style="width: 36px; height: 36px; border-radius: 12px; box-shadow: inset 3px 3px 6px #C3CDC5, inset -3px -3px 6px #FFFFFF; display: flex; align-items: center; justify-content: center; color: {{accent}}; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13h12l-1 7H7ZM4 13h16M9 13V9a3 3 0 0 1 6 0v4"></path></svg></span><span style="font-size: 13px; font-weight: 600; line-height: 1.25">Receta casera</span></a>
+<a href="Carta.dc.html" style="height: 64px; border-radius: 18px; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; gap: 10px; padding: 0 12px; color: #1D2A22"><span style="width: 36px; height: 36px; border-radius: 12px; box-shadow: inset 3px 3px 6px #C3CDC5, inset -3px -3px 6px #FFFFFF; display: flex; align-items: center; justify-content: center; color: {{accent}}; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2ZM8 8h6M8 12h6M8 16h4"></path></svg></span><span style="font-size: 13px; font-weight: 600; line-height: 1.25">Carta de restaurante</span></a>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 16px">{{listTitle}}</div>
+<div style="font-size: 12px; color: #56645B">kcal por porción</div>
+</div>
+
+<sc-for list="{{foods}}" as="f" hint-placeholder-count="6">
+<div style="border-radius: 18px; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; padding: 10px 10px 10px 16px; display: flex; align-items: center; gap: 12px">
+<a href="Detalle.dc.html" style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; color: #1D2A22">
+<span style="font-size: 15px; font-weight: 600">{{f.name}}</span>
+<span style="font-size: 12px; color: #56645B">{{f.portion}} · P {{f.p}} · C {{f.c}} · G {{f.f}}</span>
+</a>
+<span style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 15px; white-space: nowrap">{{f.kcal}}</span>
+<button onClick="{{f.toggle}}" aria-label="{{f.aria}}" aria-pressed="{{f.pressed}}" style="width: 42px; height: 42px; border-radius: 14px; background: {{f.bg}}; box-shadow: {{f.shadow}}; display: flex; align-items: center; justify-content: center; color: {{f.fg}}; flex-shrink: 0">
+<sc-if value="{{f.on}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
+<sc-if value="{{f.off}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></sc-if>
+</button>
+</div>
+</sc-for>
+
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<div style="border-radius: 22px; box-shadow: inset 5px 5px 10px #C3CDC5, inset -5px -5px 10px #FFFFFF; padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<div style="font-size: 15px; font-weight: 600">No encontramos “{{q}}”</div>
+<div style="font-size: 13px; color: #56645B; line-height: 1.45">Prueba con otro nombre, escanea el código de barras o crea el alimento tú mismo.</div>
+<a href="CrearAlimento.dc.html" style="height: 46px; padding: 0 20px; border-radius: 15px; background: #E7EDE8; box-shadow: 4px 4px 8px #C3CDC5, -4px -4px 8px #FFFFFF; display: flex; align-items: center; font-size: 14px; font-weight: 600; color: {{accent}}">Crear alimento</a>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{hasAdded}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 12px; flex-shrink: 0; padding: 14px 24px 22px 24px; background: #E7EDE8; box-shadow: 0 -6px 14px rgba(195,205,197,0.55)">
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px">
+<div style="font-size: 13px; color: #56645B">{{addedCount}}</div>
+<div style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 20px">{{addedKcal}} kcal</div>
+</div>
+<a href="Diario.dc.html" style="height: 56px; padding: 0 28px; border-radius: 18px; background: {{accent}}; box-shadow: 5px 5px 12px #B7C2BA, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #FFFFFF">Añadir a Cena</a>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2F7D4F","options":["#2F7D4F","#1F7A72","#4C7A34","#3E6FB0"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { q: '', cat: 'Todos', added: ['salmon', 'brocoli'] }; }
+renderVals() {
+var self = this, s = this.state;
+var accent = this.props.accent ?? '#2F7D4F';
+var DB = [
+{ id: 'salmon', name: 'Salmón a la plancha', cat: 'Proteínas', portion: '150 g', kcal: 309, p: 33, c: 0, f: 19, recent: true },
+{ id: 'brocoli', name: 'Brócoli al vapor', cat: 'Verduras', portion: '120 g', kcal: 42, p: 2.9, c: 8.6, f: 0.5, recent: true },
+{ id: 'pollo', name: 'Pechuga de pollo', cat: 'Proteínas', portion: '150 g', kcal: 248, p: 47, c: 0, f: 5.4, recent: true },
+{ id: 'arroz', name: 'Arroz blanco cocido', cat: 'Cereales', portion: '1 taza · 180 g', kcal: 234, p: 4.9, c: 50, f: 0.5, recent: true },
+{ id: 'yogur', name: 'Yogur griego natural', cat: 'Lácteos', portion: '170 g', kcal: 100, p: 17, c: 6.1, f: 0.7, recent: true },
+{ id: 'manzana', name: 'Manzana', cat: 'Frutas', portion: '1 mediana · 182 g', kcal: 95, p: 0.5, c: 25, f: 0.3, recent: true },
+{ id: 'platano', name: 'Plátano', cat: 'Frutas', portion: '1 mediano · 118 g', kcal: 105, p: 1.3, c: 27, f: 0.4 },
+{ id: 'huevo', name: 'Huevo cocido', cat: 'Proteínas', portion: '1 unidad · 50 g', kcal: 78, p: 6.3, c: 0.6, f: 5.3 },
+{ id: 'avena', name: 'Avena en hojuelas', cat: 'Cereales', portion: '60 g', kcal: 233, p: 10, c: 40, f: 4.1 },
+{ id: 'pan', name: 'Pan integral', cat: 'Cereales', portion: '1 rebanada · 32 g', kcal: 79, p: 4, c: 13, f: 1.1 },
+{ id: 'aguacate', name: 'Aguacate', cat: 'Frutas', portion: '½ unidad · 75 g', kcal: 120, p: 1.5, c: 6.4, f: 11 },
+{ id: 'lentejas', name: 'Lentejas cocidas', cat: 'Proteínas', portion: '1 taza · 198 g', kcal: 230, p: 18, c: 40, f: 0.8 },
+{ id: 'almendras', name: 'Almendras', cat: 'Frutos secos', portion: '19 g', kcal: 110, p: 4, c: 4.1, f: 9.5 }
+];
+var CATS = ['Todos', 'Proteínas', 'Verduras', 'Frutas', 'Cereales', 'Lácteos', 'Frutos secos'];
+var norm = function (t) { return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
+var q = norm(s.q.trim());
+var list = DB.filter(function (d) {
+if (s.cat !== 'Todos' && d.cat !== s.cat) return false;
+if (q) return norm(d.name).indexOf(q) !== -1;
+return s.cat !== 'Todos' || d.recent;
+});
+var fmt = function (n) { return n < 10 ? n.toFixed(1) : String(Math.round(n)); };
+var addedItems = DB.filter(function (d) { return s.added.indexOf(d.id) !== -1; });
+var total = addedItems.reduce(function (a, d) { return a + d.kcal; }, 0);
+return {
+accent: accent,
+q: s.q,
+onQ: function (e) { self.setState({ q: e.target.value }); },
+cats: CATS.map(function (c) {
+var on = s.cat === c;
+return { label: c, pressed: on ? 'true' : 'false',
+shadow: on ? 'inset 3px 3px 6px #C3CDC5, inset -3px -3px 6px #FFFFFF' : '4px 4px 8px #C3CDC5, -4px -4px 8px #FFFFFF',
+color: on ? accent : '#3F4C44',
+pick: function () { self.setState({ cat: c }); } };
+}),
+listTitle: q ? 'Resultados' : (s.cat === 'Todos' ? 'Recientes' : s.cat),
+foods: list.map(function (d) {
+var on = s.added.indexOf(d.id) !== -1;
+return { name: d.name, portion: d.portion, kcal: d.kcal, p: fmt(d.p), c: fmt(d.c), f: fmt(d.f),
+on: on, off: !on, pressed: on ? 'true' : 'false',
+aria: (on ? 'Quitar ' : 'Añadir ') + d.name,
+bg: on ? accent : '#E7EDE8',
+fg: on ? '#FFFFFF' : accent,
+shadow: on ? 'inset 2px 2px 5px rgba(0,0,0,0.18)' : '3px 3px 6px #C3CDC5, -3px -3px 6px #FFFFFF',
+toggle: function () {
+var a = s.added.slice(), i = a.indexOf(d.id);
+if (i === -1) a.push(d.id); else a.splice(i, 1);
+self.setState({ added: a });
+} };
+}),
+empty: list.length === 0,
+hasAdded: addedItems.length > 0,
+addedCount: addedItems.length + (addedItems.length === 1 ? ' alimento seleccionado' : ' alimentos seleccionados'),
+addedKcal: total.toLocaleString('en-US')
+};
+}
+}
+</script>
+</body>
+</html>

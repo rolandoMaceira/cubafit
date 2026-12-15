@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ayuno intermitente</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#E7EDE8;color:#1D2A22}
+a{color:#2F7D4F;text-decoration:none}a:hover{color:#24613D}
+button{font-family:inherit;border:none;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #E7EDE8; font-family: 'DM Sans', system-ui, sans-serif; color: #1D2A22; display: flex; flex-direction: column">
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 28px 24px 10px 24px; flex-shrink: 0">
+<a href="Main.dc.html" aria-label="Volver al inicio" style="width: 48px; height: 48px; border-radius: 50%; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+</a>
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 19px">Ayuno intermitente</div>
+<div style="width: 48px; height: 48px"></div>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 8px 24px 24px 24px">
+
+<div style="flex-shrink: 0; border-radius: 18px; box-shadow: inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF; padding: 5px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{plans}}" as="p" hint-placeholder-count="3">
+<button onClick="{{p.pick}}" aria-pressed="{{p.pressed}}" style="height: 42px; border-radius: 14px; background: #E7EDE8; box-shadow: {{p.shadow}}; font-family: Outfit, sans-serif; font-size: 16px; font-weight: 700; color: {{p.color}}">{{p.label}}</button>
+</sc-for>
+</div>
+
+<div style="flex-shrink: 0; align-self: center; width: 250px; height: 250px; border-radius: 50%; background: #E7EDE8; box-shadow: 12px 12px 24px #C3CDC5, -12px -12px 24px #FFFFFF; display: flex; align-items: center; justify-content: center">
+<div style="width: 220px; height: 220px; border-radius: 50%; box-shadow: inset 7px 7px 14px #C3CDC5, inset -7px -7px 14px #FFFFFF; position: relative; display: flex; align-items: center; justify-content: center">
+<svg width="220" height="220" viewBox="0 0 220 220" style="position: absolute; left: 0; top: 0; transform: rotate(-90deg)"><circle cx="110" cy="110" r="96" fill="none" stroke="#D5DDD7" stroke-width="14"></circle><circle cx="110" cy="110" r="96" fill="none" stroke="{{ringColor}}" stroke-width="14" stroke-linecap="round" stroke-dasharray="{{ringDash}}"></circle></svg>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: {{ringColor}}">{{phase}}</div>
+<div style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 38px; line-height: 1">{{big}}</div>
+<div style="font-size: 12px; color: #56645B; max-width: 150px">{{small}}</div>
+</div>
+</div>
+</div>
+
+<button onClick="{{toggle}}" style="flex-shrink: 0; height: 56px; border-radius: 18px; background: {{btnBg}}; box-shadow: {{btnShadow}}; font-size: 15px; font-weight: 600; color: {{btnFg}}">{{btnTxt}}</button>
+
+<div style="flex-shrink: 0; border-radius: 22px; background: #E7EDE8; box-shadow: 6px 6px 12px #C3CDC5, -6px -6px 12px #FFFFFF; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; font-size: 13px"><span style="font-weight: 700">Tu día</span><span style="color: #56645B">Comes de {{winStart}} a 21:45</span></div>
+<div style="position: relative; height: 26px; border-radius: 13px; background: #D5DDD7; overflow: hidden">
+<div style="position: absolute; top: 0; bottom: 0; left: {{winLeft}}; width: {{winWidth}}; background: {{accent}}; border-radius: 13px"></div>
+<div style="position: absolute; top: 3px; bottom: 3px; left: 81%; width: 3px; border-radius: 2px; background: #1D2A22"></div>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 11px; color: #56645B"><span>0 h</span><span>6</span><span>12</span><span>18</span><span>24</span></div>
+<div style="display: flex; gap: 14px; font-size: 12px; color: #56645B">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: {{accent}}"></span>Ventana de comida</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #D5DDD7"></span>Ayuno</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 3px; height: 10px; background: #1D2A22"></span>Ahora</span>
+</div>
+</div>
+
+<div style="flex-shrink: 0; border-radius: 22px; background: #E7EDE8; box-shadow: 6px 6px 12px #C3CDC5, -6px -6px 12px #FFFFFF; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; font-size: 13px"><span style="font-weight: 700">Esta semana</span><span style="color: #56645B">4 de 5 ayunos completos</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; align-items: end; height: 90px">
+<sc-for list="{{week}}" as="w" hint-placeholder-count="7">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+<div style="width: 100%; height: 70px; border-radius: 10px; box-shadow: inset 2px 2px 5px #C3CDC5, inset -2px -2px 5px #FFFFFF; display: flex; align-items: flex-end; overflow: hidden"><div style="width: 100%; height: {{w.h}}; border-radius: 10px; background: {{w.c}}"></div></div>
+<span style="font-size: 11px; color: #56645B">{{w.l}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="flex-shrink: 0; font-size: 12px; color: #56645B; line-height: 1.45">Durante el ayuno puedes tomar agua, café o té sin azúcar. No se recomienda en embarazo, diabetes o si has tenido un trastorno de la conducta alimentaria: consulta antes con un profesional.</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2F7D4F","options":["#2F7D4F","#1F7A72","#4C7A34","#3E6FB0"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { plan: 1, fasting: false }; }
+renderVals() {
+var self = this, s = this.state;
+var accent = this.props.accent ?? '#2F7D4F';
+var PLANS = [{ f: 14, e: 10 }, { f: 16, e: 8 }, { f: 18, e: 6 }];
+var P = PLANS[s.plan];
+var C = 603.2;
+var END = 21.75, NOW = 19.5;
+var start = END - P.e;
+var hh = function (h) { var H = Math.floor(h), M = Math.round((h - H) * 60); return H + ':' + (M < 10 ? '0' + M : M); };
+var elapsed = NOW - start, left = END - NOW;
+var pct = s.fasting ? 0.02 : elapsed / P.e;
+var wk = [16.2, 16.5, 12.0, 16.1, 16.4, 0, 0];
+var L = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+return {
+accent: accent,
+plans: PLANS.map(function (p, i) {
+var on = s.plan === i;
+return { label: p.f + ':' + p.e, pressed: on ? 'true' : 'false', shadow: on ? '3px 3px 6px #C3CDC5, -3px -3px 6px #FFFFFF' : 'none', color: on ? accent : '#56645B',
+pick: function () { self.setState({ plan: i }); } };
+}),
+ringColor: s.fasting ? '#4F7FC4' : accent,
+ringDash: (C * pct).toFixed(1) + ' ' + C,
+phase: s.fasting ? 'AYUNANDO' : 'VENTANA DE COMIDA',
+big: s.fasting ? '0 h 00' : Math.floor(left) + ' h ' + Math.round((left % 1) * 60),
+small: s.fasting ? 'de ' + P.f + ' h · terminas mañana a las ' + hh((NOW + P.f) % 24) : 'para cerrar tu ventana · empezó a las ' + hh(start),
+toggle: function () { self.setState({ fasting: !s.fasting }); },
+btnTxt: s.fasting ? 'Terminar ayuno' : 'Empezar ayuno ahora',
+btnBg: s.fasting ? '#E7EDE8' : accent,
+btnFg: s.fasting ? '#B4432A' : '#FFFFFF',
+btnShadow: s.fasting ? '5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF' : '5px 5px 12px #B7C2BA, -5px -5px 10px #FFFFFF',
+winStart: hh(start),
+winLeft: (start / 24 * 100).toFixed(1) + '%',
+winWidth: (P.e / 24 * 100).toFixed(1) + '%',
+week: wk.map(function (v, i) { return { l: L[i], h: Math.round(Math.min(v, 18) / 18 * 70) + 'px', c: v >= P.f ? accent : (v > 0 ? '#E4A53A' : 'transparent') }; })
+};
+}
+}
+</script>
+</body>
+</html>

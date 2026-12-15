@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Inicio (oscuro)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#1E2521;color:#E6EEE8}
+a{color:#57B97B;text-decoration:none}a:hover{color:#7CCB98}
+button{font-family:inherit;border:none;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #1E2521; font-family: 'DM Sans', system-ui, sans-serif; color: #E6EEE8">
+<div style="display: flex; flex-direction: column; gap: 22px; height: 100%; box-sizing: border-box; overflow-y: auto; padding: 28px 24px 124px 24px">
+
+<div style="display: flex; align-items: center; gap: 14px">
+<div style="width: 50px; height: 50px; border-radius: 50%; background: #1E2521; box-shadow: 5px 5px 10px #131815, -5px -5px 10px #2A342E; padding: 3px; box-sizing: border-box; flex-shrink: 0"><img src="../imagenes/avatar.jpg" alt="Foto de perfil" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; border-radius: 50%"></div>
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 13px; color: #9FB0A5">Viernes, 25 de septiembre</div>
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 21px">Hola, Rolando</div>
+</div>
+<a href="Notificaciones.dc.html" aria-label="Notificaciones" style="width: 48px; height: 48px; border-radius: 50%; background: #1E2521; box-shadow: 5px 5px 10px #131815, -5px -5px 10px #2A342E; display: flex; align-items: center; justify-content: center; color: #E6EEE8">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+</a>
+</div>
+
+<div style="border-radius: 28px; background: #1E2521; box-shadow: 9px 9px 18px #131815, -9px -9px 18px #2A342E; padding: 22px; display: flex; align-items: center; gap: 20px">
+<div style="width: 158px; height: 158px; border-radius: 50%; box-shadow: inset 6px 6px 12px #131815, inset -6px -6px 12px #2A342E; position: relative; flex-shrink: 0; display: flex; align-items: center; justify-content: center">
+<svg width="158" height="158" viewBox="0 0 158 158" style="position: absolute; left: 0; top: 0; transform: rotate(-90deg)">
+<circle cx="79" cy="79" r="62" fill="none" stroke="#2E3832" stroke-width="12"></circle>
+<circle cx="79" cy="79" r="62" fill="none" stroke="{{accent}}" stroke-width="12" stroke-linecap="round" stroke-dasharray="241.5 389.6"></circle>
+</svg>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 0">
+<div style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 32px; line-height: 1">760</div>
+<div style="font-size: 12px; color: #9FB0A5; margin-top: 4px">kcal restantes</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; flex-grow: 1">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 12px; color: #9FB0A5">Meta diaria</div>
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 19px">2,000 <span style="font-size: 13px; font-weight: 500; color: #9FB0A5">kcal</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 12px; color: #9FB0A5">Consumidas</div>
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 19px; color: {{accent}}">1,240 <span style="font-size: 13px; font-weight: 500; color: #9FB0A5">kcal</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 12px; color: #9FB0A5">Gramos hoy</div>
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 19px">974 <span style="font-size: 13px; font-weight: 500; color: #9FB0A5">g</span></div>
+</div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+<div style="border-radius: 20px; background: #1E2521; box-shadow: 6px 6px 12px #131815, -6px -6px 12px #2A342E; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 13px; color: #9FB0A5">Proteína</div>
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 18px">82<span style="font-size: 12px; font-weight: 500; color: #9FB0A5"> / 140 g</span></div>
+<div style="height: 8px; border-radius: 8px; box-shadow: inset 2px 2px 4px #131815, inset -2px -2px 4px #2A342E; overflow: hidden"><div style="width: 59%; height: 100%; border-radius: 8px; background: #D9674A"></div></div>
+</div>
+<div style="border-radius: 20px; background: #1E2521; box-shadow: 6px 6px 12px #131815, -6px -6px 12px #2A342E; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 13px; color: #9FB0A5">Carbos</div>
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 18px">150<span style="font-size: 12px; font-weight: 500; color: #9FB0A5"> / 220 g</span></div>
+<div style="height: 8px; border-radius: 8px; box-shadow: inset 2px 2px 4px #131815, inset -2px -2px 4px #2A342E; overflow: hidden"><div style="width: 68%; height: 100%; border-radius: 8px; background: #E4A53A"></div></div>
+</div>
+<div style="border-radius: 20px; background: #1E2521; box-shadow: 6px 6px 12px #131815, -6px -6px 12px #2A342E; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 13px; color: #9FB0A5">Grasas</div>
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 18px">38<span style="font-size: 12px; font-weight: 500; color: #9FB0A5"> / 65 g</span></div>
+<div style="height: 8px; border-radius: 8px; box-shadow: inset 2px 2px 4px #131815, inset -2px -2px 4px #2A342E; overflow: hidden"><div style="width: 58%; height: 100%; border-radius: 8px; background: #4F7FC4"></div></div>
+</div>
+</div>
+
+<div style="flex-shrink: 0; border-radius: 22px; background: #1E2521; box-shadow: 6px 6px 12px #131815, -6px -6px 12px #2A342E; padding: 14px 14px 14px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="width: 40px; height: 40px; border-radius: 13px; box-shadow: inset 3px 3px 6px #131815, inset -3px -3px 6px #2A342E; display: flex; align-items: center; justify-content: center; color: #7FA8E0; flex-shrink: 0">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"></path></svg>
+</span>
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px">
+<div style="font-size: 13px; color: #9FB0A5">Agua</div>
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 18px">{{waterL}} <span style="font-size: 13px; font-weight: 500; color: #9FB0A5">/ 2.5 L</span></div>
+</div>
+<button aria-label="Quitar un vaso" onClick="{{lessWater}}" style="width: 40px; height: 40px; border-radius: 50%; background: #1E2521; box-shadow: 4px 4px 8px #131815, -4px -4px 8px #2A342E; display: flex; align-items: center; justify-content: center; color: #E6EEE8">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"></path></svg>
+</button>
+<button aria-label="Añadir un vaso de 250 ml" onClick="{{addWater}}" style="width: 40px; height: 40px; border-radius: 50%; background: #7FA8E0; box-shadow: 4px 4px 8px #131815, -4px -4px 8px #2A342E; display: flex; align-items: center; justify-content: center; color: #0E1811">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px">
+<sc-for list="{{glasses}}" as="gl" hint-placeholder-count="10">
+<span style="height: 22px; border-radius: 6px 6px 8px 8px; background: {{gl.bg}}; box-shadow: {{gl.shadow}}"></span>
+</sc-for>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 18px">Comidas de hoy</div>
+<a href="Diario.dc.html" style="font-size: 14px; font-weight: 600">Ver diario</a>
+</div>
+
+<div style="border-radius: 20px; background: #1E2521; box-shadow: 6px 6px 12px #131815, -6px -6px 12px #2A342E; padding: 12px 14px; display: flex; align-items: center; gap: 14px">
+<div style="width: 48px; height: 48px; border-radius: 14px; box-shadow: inset 3px 3px 6px #131815, inset -3px -3px 6px #2A342E; padding: 3px; box-sizing: border-box; flex-shrink: 0"><img src="../imagenes/avena.jpg" alt="Avena con plátano" style="width: 100%; height: 100%; object-fit: cover; border-radius: 11px; display: block"></div>
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+<div style="font-weight: 600; font-size: 15px">Desayuno</div>
+<div style="font-size: 13px; color: #9FB0A5">Avena con plátano · 320 g</div>
+</div>
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 16px">420 <span style="font-size: 12px; color: #9FB0A5; font-weight: 500">kcal</span></div>
+</div>
+
+<div style="border-radius: 20px; background: #1E2521; box-shadow: 6px 6px 12px #131815, -6px -6px 12px #2A342E; padding: 12px 14px; display: flex; align-items: center; gap: 14px">
+<div style="width: 48px; height: 48px; border-radius: 14px; box-shadow: inset 3px 3px 6px #131815, inset -3px -3px 6px #2A342E; padding: 3px; box-sizing: border-box; flex-shrink: 0"><img src="../imagenes/pollo-arroz.jpg" alt="Pollo con arroz y ensalada" style="width: 100%; height: 100%; object-fit: cover; border-radius: 11px; display: block"></div>
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+<div style="font-weight: 600; font-size: 15px">Almuerzo</div>
+<div style="font-size: 13px; color: #9FB0A5">Pollo, arroz y ensalada · 465 g</div>
+</div>
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 16px">610 <span style="font-size: 12px; color: #9FB0A5; font-weight: 500">kcal</span></div>
+</div>
+
+<div style="border-radius: 20px; box-shadow: inset 4px 4px 8px #131815, inset -4px -4px 8px #2A342E; padding: 12px 14px; display: flex; align-items: center; gap: 14px">
+<div style="width: 44px; height: 44px; border-radius: 14px; box-shadow: inset 3px 3px 6px #131815, inset -3px -3px 6px #2A342E; display: flex; align-items: center; justify-content: center; color: #4F7FC4">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"></path></svg>
+</div>
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+<div style="font-weight: 600; font-size: 15px">Cena</div>
+<a href="QueCeno.dc.html" style="font-size: 13px; font-weight: 600">¿Qué ceno? Ver ideas ›</a>
+</div>
+<a href="ScannerOscuro.dc.html" aria-label="Añadir cena" style="width: 40px; height: 40px; border-radius: 50%; background: #1E2521; box-shadow: 4px 4px 8px #131815, -4px -4px 8px #2A342E; display: flex; align-items: center; justify-content: center; color: {{accent}}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+</a>
+</div>
+</div>
+</div>
+
+<nav style="position: absolute; left: 16px; right: 16px; bottom: 20px; height: 76px; border-radius: 28px; background: #1E2521; box-shadow: 8px 8px 18px #131815, -8px -8px 18px #2A342E; display: flex; align-items: center; justify-content: space-around; padding: 0 8px">
+<a href="MainOscuro.dc.html" aria-label="Inicio" style="width: 48px; height: 48px; border-radius: 16px; box-shadow: inset 3px 3px 6px #131815, inset -3px -3px 6px #2A342E; display: flex; align-items: center; justify-content: center; color: {{accent}}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"></path></svg>
+</a>
+<a href="Diario.dc.html" aria-label="Diario" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #9FB0A5">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg>
+</a>
+<a href="ScannerOscuro.dc.html" aria-label="Escanear comida" style="width: 66px; height: 66px; border-radius: 50%; background: {{accent}}; box-shadow: 6px 6px 14px #101412, -6px -6px 14px #2A342E; display: flex; align-items: center; justify-content: center; color: #0E1811; margin-top: -34px">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="3.5"></circle></svg>
+</a>
+<a href="Progreso.dc.html" aria-label="Progreso" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #9FB0A5">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>
+</a>
+<a href="Perfil.dc.html" aria-label="Perfil" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #9FB0A5">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#57B97B","options":["#57B97B","#1F7A72","#4C7A34","#7FA8E0"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { water: 5 }; }
+renderVals() {
+var gw = this.state.water, selfW = this;
+var waterVals = {
+waterL: (gw * 0.25).toFixed(2).replace(/0$/, ''),
+addWater: function () { selfW.setState({ water: Math.min(10, gw + 1) }); },
+lessWater: function () { selfW.setState({ water: Math.max(0, gw - 1) }); },
+glasses: [0,1,2,3,4,5,6,7,8,9].map(function (i) { var on = i < gw; return { bg: on ? '#6E9BD6' : '#1E2521', shadow: on ? 'none' : 'inset 2px 2px 4px #131815, inset -2px -2px 4px #2A342E' }; })
+};
+return Object.assign({ accent: this.props.accent ?? '#57B97B' }, waterVals);
+}
+}
+</script>
+</body>
+</html>

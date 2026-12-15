@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ingrediente del plato</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#E7EDE8;color:#1D2A22}
+a{color:#2F7D4F;text-decoration:none}a:hover{color:#24613D}
+button{font-family:inherit;border:none;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #E7EDE8; font-family: 'DM Sans', system-ui, sans-serif; color: #1D2A22; display: flex; flex-direction: column; gap: 18px; padding: 28px 24px 28px 24px">
+
+<div style="display: flex; align-items: center; justify-content: space-between">
+<a href="Plato.dc.html" aria-label="Volver al plato" style="width: 48px; height: 48px; border-radius: 50%; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+</a>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 1px"><div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 19px">Ingrediente</div><div style="font-size: 12px; color: #56645B">Tu plato · 4 de 5</div></div>
+<button aria-label="Guardar en favoritos" aria-pressed="{{favP}}" onClick="{{toggleFav}}" style="width: 48px; height: 48px; border-radius: 50%; background: #E7EDE8; box-shadow: {{favShadow}}; display: flex; align-items: center; justify-content: center; color: {{favColor}}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="{{favFill}}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 1 1 12 6a5 5 0 1 1 7.5 6.6Z"></path></svg>
+</button>
+</div>
+
+<div style="display: flex; align-items: center; gap: 18px">
+<div style="width: 112px; height: 112px; border-radius: 50%; background: #E7EDE8; box-shadow: 8px 8px 16px #C3CDC5, -8px -8px 16px #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+<div style="width: 92px; height: 92px; border-radius: 50%; overflow: hidden; background: #FFFFFF; box-shadow: inset 4px 4px 8px #C3CDC5, inset -4px -4px 8px #FFFFFF"><img src="../imagenes/brocoli.jpg" alt="Brócoli" style="width: 92px; height: 92px; object-fit: cover; display: block"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; gap: 8px">
+<span style="font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 10px; box-shadow: inset 2px 2px 4px #C3CDC5, inset -2px -2px 4px #FFFFFF; color: #56645B">VERDURA</span>
+<span style="font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 10px; box-shadow: inset 2px 2px 4px #C3CDC5, inset -2px -2px 4px #FFFFFF; color: {{accent}}">Ingrediente 4</span>
+</div>
+<div style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.1">Brócoli al vapor</div>
+<div style="font-size: 13px; color: #56645B">Detectado en tu plato</div>
+</div>
+</div>
+
+<div style="border-radius: 24px; background: #E7EDE8; box-shadow: 8px 8px 16px #C3CDC5, -8px -8px 16px #FFFFFF; padding: 16px 18px; display: flex; align-items: center; gap: 12px">
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 13px; color: #56645B">Porción</div>
+<div style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 26px">{{grams}} <span style="font-size: 15px; font-weight: 500; color: #56645B">g</span></div>
+</div>
+<button aria-label="Restar 10 gramos" onClick="{{less}}" style="width: 46px; height: 46px; border-radius: 50%; background: #E7EDE8; box-shadow: 4px 4px 8px #C3CDC5, -4px -4px 8px #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D2A22">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"></path></svg>
+</button>
+<button aria-label="Sumar 10 gramos" onClick="{{more}}" style="width: 46px; height: 46px; border-radius: 50%; background: #E7EDE8; box-shadow: 4px 4px 8px #C3CDC5, -4px -4px 8px #FFFFFF; display: flex; align-items: center; justify-content: center; color: {{accent}}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+</button>
+</div>
+
+<div style="border-radius: 24px; box-shadow: inset 5px 5px 10px #C3CDC5, inset -5px -5px 10px #FFFFFF; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 13px; color: #56645B">Energía total</div>
+<div style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 34px; color: {{accent}}; line-height: 1.1">{{kcal}} <span style="font-size: 16px; font-weight: 500; color: #56645B">kcal</span></div>
+</div>
+<div style="font-size: 13px; color: #56645B; text-align: right">{{pctDay}}% de tu<br>meta diaria</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+<sc-for list="{{macros}}" as="m" hint-placeholder-count="3">
+<div style="border-radius: 20px; background: #E7EDE8; box-shadow: 6px 6px 12px #C3CDC5, -6px -6px 12px #FFFFFF; padding: 14px 8px; display: flex; flex-direction: column; align-items: center; gap: 8px">
+<div style="font-size: 13px; color: #56645B">{{m.label}}</div>
+<div style="width: 72px; height: 72px; position: relative; display: flex; align-items: center; justify-content: center">
+<svg width="72" height="72" viewBox="0 0 72 72" style="position: absolute; left: 0; top: 0; transform: rotate(-90deg)">
+<circle cx="36" cy="36" r="29" fill="none" stroke="#D5DDD7" stroke-width="7"></circle>
+<circle cx="36" cy="36" r="29" fill="none" stroke="{{m.color}}" stroke-width="7" stroke-linecap="round" stroke-dasharray="{{m.dash}}"></circle>
+</svg>
+<div style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 16px">{{m.value}}</div>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div style="border-radius: 20px; background: #E7EDE8; box-shadow: 6px 6px 12px #C3CDC5, -6px -6px 12px #FFFFFF; padding: 6px 18px; display: flex; flex-direction: column">
+<sc-for list="{{micros}}" as="r" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; padding: 9px 0; font-size: 14px">
+<span style="color: #56645B">{{r.label}}</span>
+<span style="font-weight: 600">{{r.value}}</span>
+</div>
+</sc-for>
+</div>
+
+<div style="display: flex; gap: 12px; margin-top: auto">
+<a href="Plato.dc.html" style="flex-grow: 1; height: 56px; border-radius: 18px; background: #E7EDE8; box-shadow: 5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #1D2A22">Quitar</a>
+<a href="Plato.dc.html" style="flex-grow: 2; height: 56px; border-radius: 18px; background: {{accent}}; box-shadow: 5px 5px 12px #B7C2BA, -5px -5px 10px #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #FFFFFF">Guardar cambios</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2F7D4F","options":["#2F7D4F","#1F7A72","#4C7A34","#3E6FB0"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { grams: 120, fav: false }; }
+renderVals() {
+var g = this.state.grams;
+var f = g / 100;
+var carb = 7.2 * f, prot = 2.4 * f, fat = 0.4 * f;
+var kcal = Math.round(35 * f);
+var C = 182.2;
+var total = carb * 4 + prot * 4 + fat * 9 || 1;
+function ring(k) { var p = Math.max(0.02, k / total); return (C * p).toFixed(1) + ' ' + C; }
+function fmt(n) { return n < 10 ? n.toFixed(1) : String(Math.round(n)); }
+return {
+fav: this.state.fav,
+favP: this.state.fav ? 'true' : 'false',
+favShadow: this.state.fav ? 'inset 3px 3px 6px #C3CDC5, inset -3px -3px 6px #FFFFFF' : '5px 5px 10px #C3CDC5, -5px -5px 10px #FFFFFF',
+favColor: this.state.fav ? '#D9674A' : '#1D2A22',
+favFill: this.state.fav ? '#D9674A' : 'none',
+toggleFav: () => this.setState({ fav: !this.state.fav }),
+accent: this.props.accent ?? '#2F7D4F',
+grams: g,
+kcal: kcal,
+pctDay: Math.round(kcal / 2000 * 100),
+less: () => this.setState({ grams: Math.max(10, g - 10) }),
+more: () => this.setState({ grams: g + 10 }),
+macros: [
+{ label: 'Carbos', value: fmt(carb) + 'g', color: '#E4A53A', dash: ring(carb * 4) },
+{ label: 'Proteína', value: fmt(prot) + 'g', color: '#D9674A', dash: ring(prot * 4) },
+{ label: 'Grasas', value: fmt(fat) + 'g', color: '#4F7FC4', dash: ring(fat * 9) }
+],
+micros: [
+{ label: 'Fibra', value: fmt(3.3 * f) + ' g' },
+{ label: 'Azúcares', value: fmt(1.4 * f) + ' g' },
+{ label: 'Sodio', value: Math.round(41 * f) + ' mg' }
+]
+};
+}
+}
+</script>
+</body>
+</html>
